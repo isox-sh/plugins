@@ -53,4 +53,14 @@ resolve `@isox-sh/core` and `@isox-sh/plugin` to the same local tarballs.
 Use [Isox's documentation](https://isox.sh/docs/introduction) to set up a consumer
 workspace.
 
+The pull-request and release workflows detect pnpm from `package.json` and run
+the published Isox CLI. They use the `alpha` dist-tag by default. Set the
+repository variable `ISOX_VERSION` to pin the CLI to an exact version.
+
+Fresh CI installs need a published SDK, the core release with executor schema
+support, and a lockfile that resolves both from npm.
+
+A release dry run previews the version and changelog. Configure npm trusted
+publishing for this repository’s `release.yml` before publishing.
+
 The plugin workflows were adapted from [nx-extend](https://github.com/TriPSs/nx-extend).
