@@ -1,0 +1,31 @@
+.github/workflows/release.yml
+  s_d9e342b56af0e3::t_44242257c13125 28-31
+  s_d9e342b56af0e3::t_bce76ada4bdbc9 32
+project.json
+  s_d9e342b56af0e3::t_44242257c13125 1-43
+README.md
+  s_d9e342b56af0e3::t_0efdf072a4c0fc 60-61
+  s_d9e342b56af0e3::t_1f4faacda95bda 65
+  s_d9e342b56af0e3::t_bce76ada4bdbc9 56-59,62-64
+.github/workflows/pull-requests.yml
+  s_d9e342b56af0e3::t_bce76ada4bdbc9 37,58
+  s_d9e342b56af0e3::t_60ee00de0e9140 32
+  s_d9e342b56af0e3::t_bd543a5151fa79 30-31,43
+  s_d9e342b56af0e3::t_4de9d161426a34 60,67,69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "81273f3392c41e7d303f6381a325bce5f471c534",
+  "prompts": {},
+  "sessions": {
+    "s_d9e342b56af0e3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1fa07-26c0-7f02-9144-e6195b0badda",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
