@@ -1,0 +1,93 @@
+# @isox-sh/gcp-cloud-run
+
+Deploy a container image or application source to Cloud Run from an Isox project. Install and authenticate the [Google Cloud CLI](https://docs.cloud.google.com/sdk/docs/install), then add the plugin to your workspace.
+
+```sh
+npm install --save-dev @isox-sh/gcp-cloud-run
+```
+
+## Scaffold a TypeScript service
+
+Use matching Isox packages from a release that includes `js:node` in
+`@isox-sh/js`. Until that alpha ships, use matching local builds of
+`@isox-sh/js`, `@isox-sh/core`, and `@isox-sh/plugin` to test the scaffold.
+
+```sh
+npm install --save-dev @isox-sh/gcp-cloud-run @isox-sh/js@alpha @types/node@24
+npx isox init @isox-sh/gcp-cloud-run apps/api --project=my-gcp-project --region=europe-west1
+npx isox serve api
+```
+
+The generator uses the root `tsconfig.base.json` or creates one if needed. The
+`build` target runs `js:tsc` with `tsconfig.build.json` and writes JavaScript,
+`package.json`, and a `Procfile` to `apps/api/dist`.
+
+`serve` uses `js:node` to run the compiled service. It watches the `build` target
+and restarts the Node.js process after each successful build. If a build fails,
+the running service stays up while you fix the errors. The service reads `PORT`
+and defaults to port 8080.
+
+Run `npx isox deploy api` to build and deploy that directory. Cloud Run's
+buildpack uses the `Procfile` to start the compiled service.
+[Google Cloud Procfiles](https://docs.cloud.google.com/docs/buildpacks/about-procfile)
+
+## Deploy an image
+
+Add a target to your service's `project.json`.
+
+```json
+{
+  "name": "api",
+  "targets": {
+    "deploy": {
+      "executor": "@isox-sh/gcp-cloud-run:deploy",
+      "options": {
+        "project": "my-gcp-project",
+        "region": "europe-west1",
+        "image": "europe-west1-docker.pkg.dev/my-gcp-project/services/api:latest",
+        "memory": "512Mi",
+        "maxInstances": 5,
+        "allowUnauthenticated": false,
+        "secrets": {
+          "DATABASE_PASSWORD": "api-db-password:latest"
+        }
+      }
+    }
+  }
+}
+```
+
+```sh
+npx isox deploy api
+```
+
+`project` and `region` are required. `name` defaults to the Isox project name. Set `allowUnauthenticated` to `true` for public invocation or `false` to require authentication. Omitting it lets Google Cloud handle access defaults. Unspecified scaling and resource settings also use Google Cloud defaults.
+
+## Deploy from source
+
+In the target above, replace `image` with `source` to select a directory, such as `apps/api`. Relative paths are resolved from the workspace root. A Cloud Storage `gs://` source archive is also supported. Cloud Run builds local source using its `Dockerfile` or Google Cloud buildpacks. Set `dockerFile` to stage a different Dockerfile from your workspace for this deployment.
+
+To deploy a build artifact, specify `buildTarget` and add a dependency on the build. For a target named `build`, the default `buildTarget` is sufficient.
+
+```json
+{
+  "executor": "@isox-sh/gcp-cloud-run:deploy",
+  "dependsOn": ["build"],
+  "options": {
+    "project": "my-gcp-project",
+    "region": "europe-west1",
+    "buildTarget": "build"
+  }
+}
+```
+
+The plugin uses the build target's effective `options.outputPath` or its single declared output directory. Use `project:target` or `project:target:configuration` to select a target in another project or pin a build configuration.
+
+## Configure containers and revisions
+
+- Provide `envVars` as a map, set `envVarsFile` to a workspace-relative YAML file, or use `clearEnvVars` to clear existing environment variables. Use `secrets` to map environment names to Secret Manager references in `SECRET:VERSION` format.
+- For `sidecars`, give each sidecar a unique `container` name and its own `image`. Set `container` and `port` on the main container. Each container can supply its own environment variables, secrets, resource limits, volume mount, and startup dependencies.
+- Set `tag` or enable `tagWithVersion` to tag the new revision. The latter derives the tag from the project `package.json` version. Set `noTraffic` to deploy the revision without initially routing requests to it.
+- Set `dryRun` to preview the CLI arguments with environment values and secret references redacted. Isox still runs any configured target dependencies.
+
+The installed package lists all options in `executors/deploy/deploy.schema.json`. See the [Cloud Run CLI reference](https://docs.cloud.google.com/sdk/gcloud/reference/run/deploy) for provider-specific settings.

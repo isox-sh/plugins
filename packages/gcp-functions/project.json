@@ -4,7 +4,17 @@
     "build": {
       "executor": "js:tsc",
       "options": {
-        "tsConfig": "./packages/gcp-functions/tsconfig.build.json"
+        "tsConfig": "./packages/gcp-functions/tsconfig.build.json",
+        "assets": [
+          {
+            "input": ".",
+            "glob": "LICENSE"
+          },
+          {
+            "input": "packages/gcp-functions/src",
+            "glob": "executors/**/*.schema.json"
+          }
+        ]
       }
     }
   },

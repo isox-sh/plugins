@@ -162,41 +162,136 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  '@isox-sh/core': file:.isox-sdk/isox-sh-core-0.0.1.tgz
+  '@isox-sh/plugin': file:.isox-sdk/isox-sh-plugin-0.0.1.tgz
+
 importers:
 
   .:
     devDependencies:
       '@isox-sh/cli':
-        specifier: 1.0.0-alpha.6
-        version: 1.0.0-alpha.6
+        specifier: 1.0.0-alpha.9
+        version: 1.0.0-alpha.9
+      '@isox-sh/core':
+        specifier: file:.isox-sdk/isox-sh-core-0.0.1.tgz
+        version: file:.isox-sdk/isox-sh-core-0.0.1.tgz
       '@isox-sh/e2e':
-        specifier: 1.0.0-alpha.6
-        version: 1.0.0-alpha.6
+        specifier: 1.0.0-alpha.9
+        version: 1.0.0-alpha.9
       '@isox-sh/js':
-        specifier: 1.0.0-alpha.6
-        version: 1.0.0-alpha.6
+        specifier: 1.0.0-alpha.9
+        version: 1.0.0-alpha.9
+      '@isox-sh/plugin':
+        specifier: file:.isox-sdk/isox-sh-plugin-0.0.1.tgz
+        version: file:.isox-sdk/isox-sh-plugin-0.0.1.tgz
+      '@isox-sh/semver':
+        specifier: 1.0.0-alpha.9
+        version: 1.0.0-alpha.9
+      '@types/node':
+        specifier: ^24.0.0
+        version: 24.19.2
+
+  packages/gcp-cloud-run:
+    dependencies:
+      '@isox-sh/core':
+        specifier: file:../../.isox-sdk/isox-sh-core-0.0.1.tgz
+        version: file:.isox-sdk/isox-sh-core-0.0.1.tgz
+      '@isox-sh/plugin':
+        specifier: file:../../.isox-sdk/isox-sh-plugin-0.0.1.tgz
+        version: file:.isox-sdk/isox-sh-plugin-0.0.1.tgz
+    publishDirectory: ../../dist/packages/gcp-cloud-run
+
+  packages/gcp-functions:
+    dependencies:
+      '@isox-sh/core':
+        specifier: file:../../.isox-sdk/isox-sh-core-0.0.1.tgz
+        version: file:.isox-sdk/isox-sh-core-0.0.1.tgz
+      '@isox-sh/plugin':
+        specifier: file:../../.isox-sdk/isox-sh-plugin-0.0.1.tgz
+        version: file:.isox-sdk/isox-sh-plugin-0.0.1.tgz
+    publishDirectory: ../../dist/packages/gcp-functions
+
+  packages/gcp-storage:
+    dependencies:
+      '@isox-sh/core':
+        specifier: file:../../.isox-sdk/isox-sh-core-0.0.1.tgz
+        version: file:.isox-sdk/isox-sh-core-0.0.1.tgz
+      '@isox-sh/plugin':
+        specifier: file:../../.isox-sdk/isox-sh-plugin-0.0.1.tgz
+        version: file:.isox-sdk/isox-sh-plugin-0.0.1.tgz
+    publishDirectory: ../../dist/packages/gcp-storage
+
+  packages/pulumi:
+    dependencies:
+      '@isox-sh/core':
+        specifier: file:../../.isox-sdk/isox-sh-core-0.0.1.tgz
+        version: file:.isox-sdk/isox-sh-core-0.0.1.tgz
+      '@isox-sh/plugin':
+        specifier: file:../../.isox-sdk/isox-sh-plugin-0.0.1.tgz
+        version: file:.isox-sdk/isox-sh-plugin-0.0.1.tgz
+    publishDirectory: ../../dist/packages/pulumi
+
+  packages/react-email:
+    dependencies:
+      '@isox-sh/core':
+        specifier: file:../../.isox-sdk/isox-sh-core-0.0.1.tgz
+        version: file:.isox-sdk/isox-sh-core-0.0.1.tgz
+      '@isox-sh/plugin':
+        specifier: file:../../.isox-sdk/isox-sh-plugin-0.0.1.tgz
+        version: file:.isox-sdk/isox-sh-plugin-0.0.1.tgz
+    publishDirectory: ../../dist/packages/react-email
+
+  packages/vercel:
+    dependencies:
+      '@isox-sh/core':
+        specifier: file:../../.isox-sdk/isox-sh-core-0.0.1.tgz
+        version: file:.isox-sdk/isox-sh-core-0.0.1.tgz
+      '@isox-sh/plugin':
+        specifier: file:../../.isox-sdk/isox-sh-plugin-0.0.1.tgz
+        version: file:.isox-sdk/isox-sh-plugin-0.0.1.tgz
+    publishDirectory: ../../dist/packages/vercel
 
 packages:
 
-  '@isaacs/nonrecursive-glob-match@1.0.3':
-    resolution: {integrity: sha512-SI7kyKHq4XXDRozw+r9GlRZkia1ZkFrpLW98r2IC2Bpr8YkFGE3fvjzmxCG0x78A++69HmDNrDvSMYBZmHGpKA==}
+  '@conventional-changelog/template@1.4.1':
+    resolution: {integrity: sha512-mHyyEL0eIEqJ6+aF24+AdZRo4bu4W5GdUiCiCx5X7kfDY51ye8GQJ264uOINObrRSKxtSRCOWPpl9hbOy4UzxQ==}
+    engines: {node: '>=22'}
 
-  '@isox-sh/cli@1.0.0-alpha.6':
-    resolution: {integrity: sha512-/0uYM3qdSJaau3osJjD6l1UjlQrEtSJfiIa+hFaEu4jk9TjEYrT6Ux6PQXzRqKDK/BHtXla5iqHBXeN8OYxGVQ==}
+  '@isaacs/nonrecursive-glob-match@1.1.0':
+    resolution: {integrity: sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==}
+
+  '@isox-sh/cli@1.0.0-alpha.9':
+    resolution: {integrity: sha512-yWpmGHhe3oeWlYEbWzF3PM8aKcFgoZojg17sn0C4FAh1yGHqYXvGM/IfN8kK/TFPS+Pla2wuXqQ2pLlgZnYQPQ==}
     engines: {node: '>=24.0.0'}
     hasBin: true
 
-  '@isox-sh/core@1.0.0-alpha.6':
-    resolution: {integrity: sha512-EY+sk6mkcs1idQSga+6iHBssg2/m6EnEXpmbRh3Oxm35b0idAvAcHajAs0QlKs4mEayrl1ououOPLGJgMLjvAw==}
+  '@isox-sh/core@file:.isox-sdk/isox-sh-core-0.0.1.tgz':
+    resolution: {integrity: sha512-69Bqme84ZSXTKAPDs5/6afghfMrzBCPRatAlCKhJB5yquMEB13iDTtrquthNa+KXbcqcIlx4U4Z4/jT3y5Zv3w==, tarball: file:.isox-sdk/isox-sh-core-0.0.1.tgz}
+    version: 0.0.1
     engines: {node: '>=24.0.0'}
 
-  '@isox-sh/e2e@1.0.0-alpha.6':
-    resolution: {integrity: sha512-KGZi6RG6aLBfkNKohk01unKgt147jG112QmCYMq1R6elLa41uNNSc0xj5hJBl+Tp4hufaH2YtwyPfs1AdjHPjw==}
+  '@isox-sh/e2e@1.0.0-alpha.9':
+    resolution: {integrity: sha512-YmwiLQcxIhUFEJMOtYutvqA5zX7oMisi3LWRjswPejWHQE312lup2lF2Y6D2NbRhvs3sTJU/c/R328Qrby88Og==}
     engines: {node: ^24.0.0 || >=26.0.0}
 
-  '@isox-sh/js@1.0.0-alpha.6':
-    resolution: {integrity: sha512-IDa8sT8AAOIboviAaRysHbN2zBF2EzKmO1tTuuVh51/ql7o8iMFbaSvSZ7r8Tm72Vq2CzNwVkiMbC93OlySeAw==}
+  '@isox-sh/js@1.0.0-alpha.9':
+    resolution: {integrity: sha512-lmwyXpSoOnJUMOTas7dPiZd1P2enmViVYT1uPWRE0txlm0wyjeYxaedADrmVZHCWkbU0BVH5qDRdGvd9/l5sRg==}
     engines: {node: '>=24.0.0'}
+    peerDependencies:
+      '@isox-sh/eslint': 1.0.0-alpha.9
+    peerDependenciesMeta:
+      '@isox-sh/eslint':
+        optional: true
+
+  '@isox-sh/plugin@file:.isox-sdk/isox-sh-plugin-0.0.1.tgz':
+    resolution: {integrity: sha512-BYVXft4SvV5NH7pQqu5ZdbFs1JED561iBronx3BamSHPE2sAUSYzTGvJ4tADbkxaycJsJRBsG/GFKGrISjHVSQ==, tarball: file:.isox-sdk/isox-sh-plugin-0.0.1.tgz}
+    version: 0.0.1
+    engines: {node: ^24.0.0 || >=26.0.0}
+
+  '@isox-sh/semver@1.0.0-alpha.9':
+    resolution: {integrity: sha512-rdpTl97P2IqkK4pM1sPHssgVat4XY4khUjUo9QAwvq5pNf3sfVvPPj0xySzD2wSP08e6VKjlpcKtWa/PA1ieHg==}
+    engines: {node: ^24.0.0 || >=26.0.0}
 
   '@nodelib/fs.scandir@2.1.5':
     resolution: {integrity: sha512-vq24Bq3ym5HEQm2NKCr3yXDwjc7vTsEThRDnkp2DK9p1uqLR+DHurm/NOTo0KG7HYHU7eppKZj3MyqYuMBf62g==}
@@ -209,6 +304,13 @@ packages:
   '@nodelib/fs.walk@1.2.8':
     resolution: {integrity: sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg==}
     engines: {node: '>= 8'}
+
+  '@simple-libs/stream-utils@2.0.0':
+    resolution: {integrity: sha512-fCTuZK4QBa+39Oz9l4OGfJfz+GpwCp3AqO7Zch3to99xHPgstVsRFpeQ8LNd2o1Gv8raL2mCFwiaHh7bFSp5DQ==}
+    engines: {node: '>=22'}
+
+  '@types/node@24.19.2':
+    resolution: {integrity: sha512-93d49wCWJkCyN87MxLpNN6KXPCwFw7bVUg79mGUV1OS40JGWwVCr8n61DXCSqz7CV6/VfPkb7xec7uP2M+QHWQ==}
 
   '@typescript/typescript-aix-ppc64@7.0.2':
     resolution: {integrity: sha512-MTKKkWB7p/0E9xi1d1tHtZ5PiLkGEMIq88pK2CubZjOsLtYTLqhgIgi6zepFa+9GHZ6h05NMCkQxGKiPXMxXtQ==}
@@ -337,12 +439,16 @@ packages:
   ajv@8.20.0:
     resolution: {integrity: sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==}
 
+  argue-cli@3.2.1:
+    resolution: {integrity: sha512-h8QG03KSAympQnbZe0k5h/mnQCCkoKO9rVQ0L+F99+NNTV4vm18Lq70WwIKE0aLN3mM1EUf42l960bl6Dd0jOw==}
+    engines: {node: '>=22'}
+
   balanced-match@4.0.4:
     resolution: {integrity: sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==}
     engines: {node: 18 || 20 || >=22}
 
-  brace-expansion@5.0.12:
-    resolution: {integrity: sha512-YovQ3rzhaLMIrDjNDMkNS01tea93qhEhG5xy8f6+R0l+dw3Ki+5sCoIoI942iuLZTHWogWktgwVDhU09iNEimQ==}
+  brace-expansion@5.0.13:
+    resolution: {integrity: sha512-Vh3dmFbc4wZeox7M9I/0L9GfFd83Su4+yCck/OF9Gi/P/dAHn0RT7X4K9R7gMNMhDck3DvhR6QXsnQdjjgwNvQ==}
     engines: {node: 20 || >=22}
 
   braces@3.0.3:
@@ -352,6 +458,32 @@ packages:
   cac@7.1.0:
     resolution: {integrity: sha512-LMDU/U2yA4IPIY8KT0NsNPWEYZvAMkbgyspxJ6btJaYV+WMDOHAZCmB0lsTObiHaRS1V/ztKAl7+TSkTqXyeoA==}
     engines: {node: '>=20.19.0'}
+
+  conventional-changelog-conventionalcommits@10.4.1:
+    resolution: {integrity: sha512-jS1LRFSbRoAr6JbhhRy1JYfNNUj5LM3+v49hRE03CgccsiYqgdVj/RTmrw4J1rylrqijHwdOlJWiJa61JHOgHg==}
+    engines: {node: '>=22'}
+
+  conventional-changelog-writer@9.3.0:
+    resolution: {integrity: sha512-lxiECDlvy880e7JIYAtAhxg0wD/CGCVbZCdeua5aOlQVFTEd39zAeOzwK22i/FO4xnEOURK1gbUTETNEYW7zxQ==}
+    engines: {node: '>=22'}
+    hasBin: true
+
+  conventional-commits-filter@6.0.1:
+    resolution: {integrity: sha512-cs+LadpH7Kpw0M3k8wurk+sOVVDAENA0iK4OBOrkL94j5lEVYRJ4j3zd2bhY9qgzyrPqthdcYT3axzRN7AliMg==}
+    engines: {node: '>=22'}
+
+  conventional-commits-parser@7.1.4:
+    resolution: {integrity: sha512-TW3PZHi6hwF4cyu7KKc4kNqD1cgg8AkkK5ge9+zsEfpjaSXOeeIQyNWBr7kx5hR2wFuKVmr0be37RzcpmACQIA==}
+    engines: {node: '>=22'}
+    hasBin: true
+
+  dotenv-expand@12.0.3:
+    resolution: {integrity: sha512-uc47g4b+4k/M/SeaW1y4OApx+mtLWl92l5LMPP0GNXctZqELk+YGgOPIIC5elYmUH4OuoK3JLhuRUYegeySiFA==}
+    engines: {node: '>=12'}
+
+  dotenv@16.6.1:
+    resolution: {integrity: sha512-uBq4egWHTcTt33a72vpSG0z3HnPuIl6NqYcTrKEg2azoEyl2hpW0zqlxysq2pK9HlDIHyHyakeYaYnSAwd8bow==}
+    engines: {node: '>=12'}
 
   fast-deep-equal@3.1.3:
     resolution: {integrity: sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q==}
@@ -374,8 +506,8 @@ packages:
     resolution: {integrity: sha512-AOIgSQCepiJYwP3ARnGx+5VnTu2HBYdzbGP45eLw1vr3zB3vZLeyed1sC9hnbcOc9/SrMyM5RPQrkGz4aS9Zow==}
     engines: {node: '>= 6'}
 
-  ignore@7.0.14:
-    resolution: {integrity: sha512-wCBiZ77u1tuWde6G/nfOtLaCTYcFDU5yCzARzK10y+rLhzYoL7a7yEemcopcc2Mzow7gZOIjnV2ym1NYmdiJOQ==}
+  ignore@7.0.16:
+    resolution: {integrity: sha512-52N+Y4HRMOJmbLmr+DqO4iSRyyB7N52gm7PWCT6h0p978+oKbqHCB7gIJIwZvBUsjlSdWbrBFqUSmIFNZMpn0A==}
     engines: {node: '>= 4'}
 
   is-extglob@2.1.1:
@@ -404,8 +536,8 @@ packages:
     resolution: {integrity: sha512-PXwfBhYu0hBCPw8Dn0E+WDYb7af3dSLVWKi3HGv84IdF4TyFoC0ysxFd0Goxw7nSv4T/PzEJQxsYsEiFCKo2BA==}
     engines: {node: '>=8.6'}
 
-  minimatch@11.0.4:
-    resolution: {integrity: sha512-/UJ1dEoVQTjPNDh6SGlUo+ueLMmoHTas4q+8yaAR/5t6nLAIiBDJtoYUh20IYleix7ehiQkgczb84PE3uzHkxg==}
+  minimatch@11.0.9:
+    resolution: {integrity: sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==}
     engines: {node: 20 || >=22}
 
   picomatch@2.3.2:
@@ -445,36 +577,63 @@ packages:
     engines: {node: '>=16.20.0'}
     hasBin: true
 
+  undici-types@7.24.6:
+    resolution: {integrity: sha512-WRNW+sJgj5OBN4/0JpHFqtqzhpbnV0GuB+OozA9gCL7a993SmU+1JBZCzLNxYsbMfIeDL+lTsphD5jN5N+n0zg==}
+
+  verkit@0.5.0:
+    resolution: {integrity: sha512-u4J1hr6Y+C/hit34GwL3eIcUf3wngT8TlYUjK7tk0jxydKLAq3sYvifjdTDA6U3KCKRcQCQDGf/srjxfZF3l7g==}
+    engines: {node: '>=18.12.0'}
+
 snapshots:
 
-  '@isaacs/nonrecursive-glob-match@1.0.3': {}
+  '@conventional-changelog/template@1.4.1': {}
 
-  '@isox-sh/cli@1.0.0-alpha.6':
+  '@isaacs/nonrecursive-glob-match@1.1.0': {}
+
+  '@isox-sh/cli@1.0.0-alpha.9':
     dependencies:
-      '@isox-sh/core': 1.0.0-alpha.6
+      '@isox-sh/core': file:.isox-sdk/isox-sh-core-0.0.1.tgz
+      ajv: 8.20.0
       cac: 7.1.0
 
-  '@isox-sh/core@1.0.0-alpha.6':
+  '@isox-sh/core@file:.isox-sdk/isox-sh-core-0.0.1.tgz':
     dependencies:
+      '@typescript/typescript6': 6.0.2
       ajv: 8.20.0
-      ignore: 7.0.14
-      minimatch: 11.0.4
+      dotenv: 16.6.1
+      dotenv-expand: 12.0.3
+      ignore: 7.0.16
+      minimatch: 11.0.9
       semver: 7.8.6
-      typescript: '@typescript/typescript6@6.0.2'
 
-  '@isox-sh/e2e@1.0.0-alpha.6':
+  '@isox-sh/e2e@1.0.0-alpha.9':
     dependencies:
-      '@isox-sh/cli': 1.0.0-alpha.6
-      '@isox-sh/core': 1.0.0-alpha.6
+      '@isox-sh/cli': 1.0.0-alpha.9
+      '@isox-sh/core': file:.isox-sdk/isox-sh-core-0.0.1.tgz
 
-  '@isox-sh/js@1.0.0-alpha.6':
+  '@isox-sh/js@1.0.0-alpha.9':
     dependencies:
-      '@isox-sh/core': 1.0.0-alpha.6
+      '@isox-sh/core': file:.isox-sdk/isox-sh-core-0.0.1.tgz
       '@typescript/native': typescript@7.0.2
       ajv: 8.20.0
       fast-glob: 3.3.3
       jsonc-parser: 3.3.1
       typescript: '@typescript/typescript6@6.0.2'
+
+  '@isox-sh/plugin@file:.isox-sdk/isox-sh-plugin-0.0.1.tgz':
+    dependencies:
+      '@isox-sh/core': file:.isox-sdk/isox-sh-core-0.0.1.tgz
+      ajv: 8.20.0
+
+  '@isox-sh/semver@1.0.0-alpha.9':
+    dependencies:
+      '@isox-sh/core': file:.isox-sdk/isox-sh-core-0.0.1.tgz
+      ajv: 8.20.0
+      conventional-changelog-conventionalcommits: 10.4.1
+      conventional-changelog-writer: 9.3.0
+      conventional-commits-filter: 6.0.1
+      conventional-commits-parser: 7.1.4
+      semver: 7.8.6
 
   '@nodelib/fs.scandir@2.1.5':
     dependencies:
@@ -487,6 +646,12 @@ snapshots:
     dependencies:
       '@nodelib/fs.scandir': 2.1.5
       fastq: 1.20.3
+
+  '@simple-libs/stream-utils@2.0.0': {}
+
+  '@types/node@24.19.2':
+    dependencies:
+      undici-types: 7.24.6
 
   '@typescript/typescript-aix-ppc64@7.0.2':
     optional: true
@@ -559,9 +724,11 @@ snapshots:
       json-schema-traverse: 1.0.0
       require-from-string: 2.0.2
 
+  argue-cli@3.2.1: {}
+
   balanced-match@4.0.4: {}
 
-  brace-expansion@5.0.12:
+  brace-expansion@5.0.13:
     dependencies:
       balanced-match: 4.0.4
 
@@ -570,6 +737,31 @@ snapshots:
       fill-range: 7.1.1
 
   cac@7.1.0: {}
+
+  conventional-changelog-conventionalcommits@10.4.1:
+    dependencies:
+      '@conventional-changelog/template': 1.4.1
+
+  conventional-changelog-writer@9.3.0:
+    dependencies:
+      '@conventional-changelog/template': 1.4.1
+      '@simple-libs/stream-utils': 2.0.0
+      argue-cli: 3.2.1
+      conventional-commits-filter: 6.0.1
+      verkit: 0.5.0
+
+  conventional-commits-filter@6.0.1: {}
+
+  conventional-commits-parser@7.1.4:
+    dependencies:
+      '@simple-libs/stream-utils': 2.0.0
+      argue-cli: 3.2.1
+
+  dotenv-expand@12.0.3:
+    dependencies:
+      dotenv: 16.6.1
+
+  dotenv@16.6.1: {}
 
   fast-deep-equal@3.1.3: {}
 
@@ -595,7 +787,7 @@ snapshots:
     dependencies:
       is-glob: 4.0.3
 
-  ignore@7.0.14: {}
+  ignore@7.0.16: {}
 
   is-extglob@2.1.1: {}
 
@@ -616,10 +808,10 @@ snapshots:
       braces: 3.0.3
       picomatch: 2.3.2
 
-  minimatch@11.0.4:
+  minimatch@11.0.9:
     dependencies:
-      '@isaacs/nonrecursive-glob-match': 1.0.3
-      brace-expansion: 5.0.12
+      '@isaacs/nonrecursive-glob-match': 1.1.0
+      brace-expansion: 5.0.13
 
   picomatch@2.3.2: {}
 
@@ -663,3 +855,7 @@ snapshots:
       '@typescript/typescript-sunos-x64': 7.0.2
       '@typescript/typescript-win32-arm64': 7.0.2
       '@typescript/typescript-win32-x64': 7.0.2
+
+  undici-types@7.24.6: {}
+
+  verkit@0.5.0: {}

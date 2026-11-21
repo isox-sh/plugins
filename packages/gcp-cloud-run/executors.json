@@ -1,0 +1,9 @@
+{
+  "executors": {
+    "deploy": {
+      "implementation": "../../dist/packages/gcp-cloud-run/executors/deploy/deploy.executor.js",
+      "schema": "../../dist/packages/gcp-cloud-run/executors/deploy/deploy.schema.json",
+      "description": "Deploy a Cloud Run service from an image or source directory."
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "executors": {
+    "build": {
+      "implementation": "../../dist/packages/vercel/executors/build/build.executor.js",
+      "schema": "../../dist/packages/vercel/executors/build/build.schema.json",
+      "description": "Build a project for prebuilt deployment to Vercel."
+    },
+    "deploy": {
+      "implementation": "../../dist/packages/vercel/executors/deploy/deploy.executor.js",
+      "schema": "../../dist/packages/vercel/executors/deploy/deploy.schema.json",
+      "description": "Deploy a prebuilt Vercel project."
+    }
+  }
+}

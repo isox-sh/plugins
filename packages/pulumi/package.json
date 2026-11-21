@@ -1,0 +1,32 @@
+{
+  "name": "@isox-sh/pulumi",
+  "version": "0.0.1",
+  "description": "Pulumi infrastructure executors and project initialization for Isox.",
+  "license": "MIT",
+  "main": "../../dist/packages/pulumi/index.js",
+  "types": "../../dist/packages/pulumi/index.d.ts",
+  "executors": "./executors.json",
+  "generators": "./generators.json",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/isox-sh/plugins.git",
+    "directory": "packages/pulumi"
+  },
+  "homepage": "https://isox.sh",
+  "bugs": {
+    "url": "https://github.com/isox-sh/plugins/issues"
+  },
+  "engines": {
+    "node": "^24.0.0 || >=26.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "directory": "../../dist/packages/pulumi",
+    "linkDirectory": true
+  },
+  "dependencies": {
+    "@isox-sh/core": "1.0.0-alpha.9",
+    "@isox-sh/plugin": "0.0.1"
+  }
+}

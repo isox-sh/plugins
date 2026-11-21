@@ -2,7 +2,7 @@
   "name": "@isox-sh/plugins",
   "version": "0.0.0",
   "private": true,
-  "description": "A lightweight monorepo command runner with explicit project configuration.",
+  "description": "React Email, deployment, and infrastructure plugins for Isox.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -16,10 +16,16 @@
   "engines": {
     "node": "^24.0.0 || >=26.0.0"
   },
-  "dependencies": {},
+  "scripts": {
+    "build": "isox run-many --target build"
+  },
   "devDependencies": {
-    "@isox-sh/e2e": "1.0.0-alpha.6",
-    "@isox-sh/js": "1.0.0-alpha.6",
-    "@isox-sh/cli": "1.0.0-alpha.6"
+    "@isox-sh/cli": "1.0.0-alpha.9",
+    "@isox-sh/core": "1.0.0-alpha.9",
+    "@isox-sh/e2e": "1.0.0-alpha.9",
+    "@isox-sh/js": "1.0.0-alpha.9",
+    "@isox-sh/plugin": "0.0.1",
+    "@isox-sh/semver": "1.0.0-alpha.9",
+    "@types/node": "^24.0.0"
   }
 }

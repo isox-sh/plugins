@@ -5,9 +5,11 @@ node_modules/
 # Build output and caches
 dist/
 build/
+!packages/*/src/executors/build/
 coverage/
 .cache/
 .isox/
+.isox-sdk/
 /tmp/
 *.tsbuildinfo
 

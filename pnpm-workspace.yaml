@@ -1,5 +1,7 @@
-minimumReleaseAgeExclude:
-  - '@isox-sh/cli@1.0.0-alpha.6'
-  - '@isox-sh/core@1.0.0-alpha.6'
-  - '@isox-sh/e2e@1.0.0-alpha.6'
-  - '@isox-sh/js@1.0.0-alpha.6'
+packages:
+  - 'packages/*'
+
+# Use packed SDK and core builds until the executor schema support ships in an alpha.
+overrides:
+  '@isox-sh/core': file:.isox-sdk/isox-sh-core-0.0.1.tgz
+  '@isox-sh/plugin': file:.isox-sdk/isox-sh-plugin-0.0.1.tgz

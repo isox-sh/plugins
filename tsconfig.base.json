@@ -6,6 +6,7 @@
     "strict": true,
     "declaration": true,
     "skipLibCheck": true,
+    "types": ["node"],
     "paths": {
       "@isox-sh/react-email": [
         "./packages/react-email/src/index.ts"
