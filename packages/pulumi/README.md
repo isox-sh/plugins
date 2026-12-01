@@ -78,3 +78,32 @@ configuration keys. For an existing stack, change imports from
 `gcpR:defaultRegion` and `gcpR:defaultCronRegion` settings default to
 `europe-west4` and `europe-west1`. Set config-backed secret values with
 `pulumi config set --secret gcpR-secrets:<name>`.
+
+### GitHub Actions service accounts
+
+Pass `{ repo, sa }` entries to give each repository its own service account and
+roles. The helper creates one workload identity provider for the whole list.
+
+```ts
+import { createGithubIdentityProvider, iamRoles, ServiceAccountResource } from '@isox-sh/pulumi/gcp'
+
+const appCi = new ServiceAccountResource('app-ci').addRole(iamRoles.run.developer)
+const infraCi = new ServiceAccountResource('infra-ci').addRole(iamRoles.compute.networkAdmin)
+
+export const githubProvider = createGithubIdentityProvider([
+  { repo: 'my-org/app', sa: appCi },
+  { repo: 'my-org/infra', sa: infraCi }
+])
+```
+
+You can mix object entries with `owner/repo` strings. String entries use the
+shared `github-ci` account and the optional second argument configures its
+additional roles. Each repository gets an individual IAM member grant. When
+moving a repository to a dedicated account, update the workflow to use its new
+service account email.
+
+If a deployed stack still manages the old protected `workload-identity-user`
+IAM binding, migrate it separately before applying the individual grants.
+Deleting the old binding can revoke repository access until the grants are in
+place. Removing the last string entry also requires unprotecting the shared
+service account before Pulumi can delete it.
