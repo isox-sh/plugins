@@ -42,3 +42,39 @@ entering the value when Pulumi prompts.
 
 Use JSON overrides to preserve empty or numeric-looking strings, such as
 `--options='{"action":"set","name":"example","value":"0001"}'`.
+
+## Google Cloud resources
+
+Import the resource helpers from `@isox-sh/pulumi/gcp` in your Pulumi program.
+Install the package and its Pulumi SDK peers in the project that runs the stack.
+
+```sh
+pnpm add @isox-sh/pulumi '@pulumi/gcp@^10.2.0' '@pulumi/pulumi@^3.142.0'
+pulumi config set gcp:project my-project-id
+pulumi config set gcpR:projectNumber 123456789012
+```
+
+```ts
+import { BucketResource, GCP_PROJECT_ID, ServiceAccountResource } from '@isox-sh/pulumi/gcp'
+
+const reader = new ServiceAccountResource('asset-reader')
+const assets = new BucketResource(`${GCP_PROJECT_ID}-assets`, {
+  location: 'EU',
+  uniformBucketLevelAccess: true
+}).addObjectViewer(reader.member)
+
+export const bucketName = assets.name
+```
+
+The entry point includes buckets, Cloud DNS zones and records, IAM bindings,
+members and custom roles, Pub/Sub topics, Cloud Tasks queues, Secret Manager
+secrets, load balancers, serverless backends, and service accounts. It also
+exports `createGithubIdentityProvider` for GitHub Actions workload identity and
+the `apiServices`, `iamPermissions`, `iamRoles`, and `regions` constants.
+
+The helpers retain the nx-extend class names, Pulumi resource names, and stack
+configuration keys. For an existing stack, change imports from
+`@nx-extend/pulumi/gcp` to `@isox-sh/pulumi/gcp`. The optional
+`gcpR:defaultRegion` and `gcpR:defaultCronRegion` settings default to
+`europe-west4` and `europe-west1`. Set config-backed secret values with
+`pulumi config set --secret gcpR-secrets:<name>`.
