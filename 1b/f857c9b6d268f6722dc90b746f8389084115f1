@@ -1,0 +1,86 @@
+packages/pulumi/src/gcp/resources/secret.resource.ts
+  s_349c4fd1de2e71::t_96205399d89696 17,46-58
+  s_349c4fd1de2e71::t_338fe8c2b9b0ca 1-16,18-45,59-87
+packages/pulumi/src/gcp/resources/load-balancer.resource.ts
+  s_349c4fd1de2e71::t_338fe8c2b9b0ca 1-11,14-24,45-55,59-62,65,67,70-91,103-110,113-124,127-136,139-150,153-164,167-182,185-192,195-205,208-218
+  s_349c4fd1de2e71::t_275dca876628ae 12-13,25-31,34-41,44,56-58,63-64,66,68-69,92-102
+  h_b13471b77746e9 32-33,42-43,111-112,125-126,137-138,151-152,165-166,183-184,193-194,206-207,219
+packages/pulumi/src/gcp/iam-roles.ts
+  s_349c4fd1de2e71::t_338fe8c2b9b0ca 1-3185
+packages/pulumi/src/gcp/resources/service-account.resource.ts
+  s_349c4fd1de2e71::t_338fe8c2b9b0ca 1-105
+packages/pulumi/README.md
+  s_349c4fd1de2e71::t_24731ad63a3201 45-80
+packages/pulumi/src/gcp/naming.ts
+  s_349c4fd1de2e71::t_338fe8c2b9b0ca 1-21,24-25,27
+  s_349c4fd1de2e71::t_96205399d89696 22-23,26
+packages/pulumi/src/gcp/resources/bucket.resource.ts
+  s_349c4fd1de2e71::t_338fe8c2b9b0ca 1-5,7-77,79-89
+  s_349c4fd1de2e71::t_96205399d89696 6,78
+pnpm-workspace.yaml
+  s_349c4fd1de2e71::t_46c15cb1ed0b02 8-9
+packages/pulumi/src/gcp/github.ts
+  s_349c4fd1de2e71::t_338fe8c2b9b0ca 1-3,7-10,12-18,23-47,49-70
+  s_349c4fd1de2e71::t_96205399d89696 4-6,11,19-22,48
+packages/pulumi/src/gcp/resources/iam-custom-role.resource.ts
+  s_349c4fd1de2e71::t_96205399d89696 18
+  s_349c4fd1de2e71::t_338fe8c2b9b0ca 1-17,19-40
+packages/pulumi/src/gcp/resources/queue.resource.ts
+  s_349c4fd1de2e71::t_338fe8c2b9b0ca 1-63
+packages/pulumi/package.json
+  s_349c4fd1de2e71::t_6469f4e6d395e8 4,26-39,44-59
+packages/pulumi/src/gcp/resources/backend-service-backend.resource.ts
+  s_349c4fd1de2e71::t_338fe8c2b9b0ca 1-8,11-15,17-48,50,53-65
+  h_b13471b77746e9 16,49,51-52
+  s_349c4fd1de2e71::t_96205399d89696 9-10
+packages/pulumi/src/gcp/default-service-accounts.ts
+  s_349c4fd1de2e71::t_96205399d89696 1
+  s_349c4fd1de2e71::t_338fe8c2b9b0ca 2-4
+packages/pulumi/src/gcp/regions.ts
+  s_349c4fd1de2e71::t_338fe8c2b9b0ca 1-47
+packages/pulumi/src/gcp/resources/pub-sub-topic.resource.ts
+  s_349c4fd1de2e71::t_96205399d89696 5,49
+  s_349c4fd1de2e71::t_338fe8c2b9b0ca 1-4,6-48,50-55,58-60
+  h_b13471b77746e9 56-57
+packages/pulumi/src/gcp/config.ts
+  s_349c4fd1de2e71::t_338fe8c2b9b0ca 1-10
+packages/pulumi/src/gcp/resources/iam-member.resource.ts
+  s_349c4fd1de2e71::t_338fe8c2b9b0ca 1-38
+packages/pulumi/src/gcp/resources/dns.resource.ts
+  s_349c4fd1de2e71::t_338fe8c2b9b0ca 1-44,47-179
+  s_349c4fd1de2e71::t_96205399d89696 45-46
+packages/pulumi/src/gcp/iam-permissions.ts
+  s_349c4fd1de2e71::t_338fe8c2b9b0ca 1-238
+packages/pulumi/src/gcp/index.ts
+  s_349c4fd1de2e71::t_338fe8c2b9b0ca 1-18
+packages/pulumi/src/gcp/resources/base.resource.ts
+  s_349c4fd1de2e71::t_338fe8c2b9b0ca 1-7
+packages/pulumi/src/gcp/api-services.ts
+  s_349c4fd1de2e71::t_338fe8c2b9b0ca 1-187
+packages/pulumi/src/gcp/resources/iam-binding.resource.ts
+  s_349c4fd1de2e71::t_338fe8c2b9b0ca 1-17,19-48
+  s_349c4fd1de2e71::t_96205399d89696 18
+pnpm-lock.yaml
+  s_349c4fd1de2e71::t_6050091dfb1b95 168,234-240,269-285,289-291,324-330,343-590,595-623,627-644,769-776,780-790,799-802,811-813,818-851,870-882,891-911,925-933,938-949,954-994,999-1014,1019-1022,1031-1049,1053-1055,1059-1087,1096-1103,1108-1223,1228-1253,1257-1264,1269-1272,1280-1282,1288-1290,1292-1294,1296-1297,1299-1301,1303-1408,1412-1452,1457-1474,1477-1478,1524-1527,1540-1887,1890-1925,1930-1950,2015-2018,2026-2033,2038-2045,2054-2055,2058-2092,2112-2121,2128-2149,2166-2169,2174-2181,2186-2230,2233-2244,2247-2248,2255-2266,2269-2270,2273-2305,2313-2318,2324-2477,2480-2507,2510-2513,2516-2522,2529-2531,2534-2624,2629-2638,2666-2678,2680-2717
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1bf857c9b6d268f6722dc90b746f8389084115f1",
+  "prompts": {},
+  "humans": {
+    "h_b13471b77746e9": {
+      "author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  },
+  "sessions": {
+    "s_349c4fd1de2e71": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a230cb-33fa-7bd2-9fb4-e33b0478300f",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
