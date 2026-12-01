@@ -1,0 +1,47 @@
+packages/gcp-cloud-run/executors.json
+  s_1ebcb3827b0d84::t_7a061f8657bc27 7-11
+packages/gcp-cloud-run/package.json
+  s_1ebcb3827b0d84::t_7a061f8657bc27 4
+packages/gcp-cloud-run/src/executors/deploy-job/deploy-job.schema.json
+  s_1ebcb3827b0d84::t_7a061f8657bc27 1-196
+packages/gcp-cloud-run/src/executors/deploy/deploy.executor.ts
+  s_1ebcb3827b0d84::t_296d3abf642467 1,3,6-7,12,17-19,43,45,76-78,83
+packages/gcp-cloud-run/src/executors/options.ts
+  s_1ebcb3827b0d84::t_47f08def2c344d 1-32
+README.md
+  s_1ebcb3827b0d84::t_0c5ee75d41767d 13
+packages/gcp-cloud-run/src/executors/deployment.ts
+  s_1ebcb3827b0d84::t_47f08def2c344d 5,9-32,47-49,51-54,56,59,91-112
+packages/gcp-cloud-run/src/executors/deploy/options.ts
+  s_1ebcb3827b0d84::t_47f08def2c344d 1,3,12
+packages/gcp-cloud-run/src/executors/flags.ts
+  s_1ebcb3827b0d84::t_296d3abf642467 1-64
+packages/gcp-cloud-run/src/executors/deploy-job/deploy-job.executor.ts
+  s_1ebcb3827b0d84::t_7a061f8657bc27 1-59,62-69
+  h_b13471b77746e9 60-61
+packages/gcp-cloud-run/src/index.ts
+  s_1ebcb3827b0d84::t_7a061f8657bc27 3-4
+packages/gcp-cloud-run/README.md
+  s_1ebcb3827b0d84::t_0c5ee75d41767d 3,94-137
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9005595770bc2a1b13d00c2393111191b9daeb13",
+  "prompts": {},
+  "humans": {
+    "h_b13471b77746e9": {
+      "author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  },
+  "sessions": {
+    "s_1ebcb3827b0d84": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a230a6-feff-7d10-919d-46085d551e5f",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
