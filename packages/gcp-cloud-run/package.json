@@ -1,7 +1,7 @@
 {
   "name": "@isox-sh/gcp-cloud-run",
   "version": "0.0.1",
-  "description": "Deploy Cloud Run services and sidecars from an Isox workspace.",
+  "description": "Deploy Cloud Run services and jobs from an Isox workspace.",
   "license": "MIT",
   "main": "../../dist/packages/gcp-cloud-run/index.js",
   "types": "../../dist/packages/gcp-cloud-run/index.d.ts",

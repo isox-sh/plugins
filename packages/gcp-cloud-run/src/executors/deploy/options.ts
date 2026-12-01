@@ -1,19 +1,7 @@
-type Assignments = Record<string, string> | string[]
+import type { CloudRunContainerOptions, CloudRunDeployOptions } from '../options'
 
-export interface ContainerOptions {
-  container?: string
-  image?: string
-  args?: string | string[]
-  command?: string | string[]
-  cpu?: string | number
-  dependsOn?: string[]
-  memory?: string
+export interface ContainerOptions extends CloudRunContainerOptions {
   http2?: boolean
-  clearEnvVars?: boolean
-  envVarsFile?: string
-  envVars?: Record<string, string>
-  secrets?: Assignments
-  volumeMount?: string
 }
 
 export interface SidecarOptions extends ContainerOptions {
@@ -21,13 +9,7 @@ export interface SidecarOptions extends ContainerOptions {
   image: string
 }
 
-export interface DeployOptions extends ContainerOptions {
-  project: string
-  region: string
-  name?: string
-  source?: string
-  buildTarget?: string
-  dockerFile?: string
+export interface DeployOptions extends CloudRunDeployOptions, ContainerOptions {
   allowUnauthenticated?: boolean
   concurrency?: number | 'default'
   minInstances?: number | 'default'
@@ -37,17 +19,10 @@ export interface DeployOptions extends ContainerOptions {
   tag?: string
   tagWithVersion?: boolean
   revisionSuffix?: string
-  cloudSqlInstance?: string
-  serviceAccount?: string
   cpuBoost?: boolean
   ingress?: 'all' | 'internal' | 'internal-and-cloud-load-balancing'
   executionEnvironment?: 'gen1' | 'gen2'
-  vpcConnector?: string
-  vpcEgress?: 'all-traffic' | 'private-ranges-only'
-  volumeName?: string
   port?: number | 'default'
-  labels?: Assignments
   clearLabels?: boolean
   sidecars?: SidecarOptions[]
-  dryRun?: boolean
 }

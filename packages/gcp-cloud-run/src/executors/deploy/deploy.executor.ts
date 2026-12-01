@@ -1,70 +1,24 @@
-import { join, resolve } from 'node:path'
+import { join } from 'node:path'
 
-import { readJson, runProcess } from '@isox-sh/core'
+import { readJson } from '@isox-sh/core'
 import { booleanFlag, commandArgs, defineExecutor, flag } from '@isox-sh/plugin'
 
-import { deploySource, resolveSource } from './source'
+import { deploymentName, resolveSource, runDeployment, validateContainerNames } from '../deployment'
+import { assignments, containerFlags, volumeValue } from '../flags'
 
 import type { ExecutorContext } from '@isox-sh/core'
 import type { ContainerOptions, DeployOptions } from './options'
 
-function listValue(values: string | string[] | undefined): string | undefined {
-  if (!Array.isArray(values)) {
-    return values
-  }
-  if (!values.length) {
-    return undefined
-  }
-  if (values[0].startsWith('^') || values.some(value => value.includes(','))) {
-    // A distinct final character prevents an overlap with the end of a value.
-    let separator = '|!'
-    while (values.some(value => value.includes(separator))) {
-      separator = `|${separator}`
-    }
-
-    return `^${separator}^${values.join(separator)}`
-  }
-
-  return values.join(',')
-}
-
-function assignments(values: Record<string, string> | string[] | undefined): string | undefined {
-  if (values === undefined || Array.isArray(values)) {
-    return listValue(values)
-  }
-
-  return listValue(Object.entries(values).map(([key, value]) => `${key}=${value}`))
-}
-
-function volumeValue(value: string | undefined, key: 'name' | 'volume'): string | undefined {
-  if (value === undefined || value.split(',', 1)[0].includes('=')) {
-    return value
-  }
-
-  return `${key}=${value}`
-}
-
-function containerFlags(
+function serviceContainerFlags(
   options: ContainerOptions,
   workspaceRoot: string,
   port?: DeployOptions['port'],
 ): string[] {
-  const envVarsFile = options.envVarsFile && resolve(workspaceRoot, options.envVarsFile)
-  return commandArgs(
-    flag('container', options.container),
-    flag('image', options.image),
-    flag('args', listValue(options.args)),
-    flag('command', listValue(options.command)),
-    flag('cpu', options.cpu),
-    flag('depends-on', listValue(options.dependsOn)),
-    flag('memory', options.memory),
+  return containerFlags(
+    options,
+    workspaceRoot,
     flag('port', port),
     booleanFlag('use-http2', options.http2, { negatable: true }),
-    booleanFlag('clear-env-vars', options.clearEnvVars),
-    flag('env-vars-file', envVarsFile),
-    flag('set-env-vars', assignments(options.envVars)),
-    flag('set-secrets', assignments(options.secrets)),
-    flag('add-volume-mount', volumeValue(options.volumeMount, 'volume')),
   )
 }
 
@@ -86,24 +40,11 @@ export default defineExecutor<DeployOptions>({
       return { success: false }
     }
 
-    const name = options.name ?? context.projectName
-    if (options.name === undefined && (name.length > 49 || !/^[a-z](?:[a-z0-9-]*[a-z0-9])?$/.test(name))) {
-      throw new Error('Specify a Cloud Run name with at most 49 lowercase letters, numbers, and hyphens.')
-    }
-
-    // JSON Schema cannot compare the names of different containers.
+    const name = deploymentName(options.name, context.projectName)
     const sidecars = options.sidecars ?? []
-    const containers = [options.container, ...sidecars.map(sidecar => sidecar.container)]
-    if (new Set(containers).size !== containers.length) {
-      throw new Error('Each Cloud Run container must have a unique name.')
-    }
+    validateContainerNames(options.container, sidecars)
 
     const source = resolveSource(options, context)
-    const dockerFile = options.dockerFile && resolve(context.workspaceRoot, options.dockerFile)
-    if (dockerFile && (!source || source.startsWith('gs://'))) {
-      throw new Error('Cloud Run dockerFile requires a local source directory.')
-    }
-
     const tag = options.tagWithVersion ? await versionTag(context) : options.tag
     const serviceFlags = commandArgs(
       'run',
@@ -132,28 +73,13 @@ export default defineExecutor<DeployOptions>({
       flag('labels', assignments(options.labels)),
     )
 
-    const primaryFlags = containerFlags(options, context.workspaceRoot, options.port)
-    const sidecarFlags = sidecars.flatMap(sidecar => containerFlags(sidecar, context.workspaceRoot))
-    const deployArgs = (sourcePath: string | undefined) => commandArgs(
+    const primaryFlags = serviceContainerFlags(options, context.workspaceRoot, options.port)
+    const sidecarFlags = sidecars.flatMap(sidecar => serviceContainerFlags(sidecar, context.workspaceRoot))
+    return runDeployment(source, options.dryRun, context, sourcePath => commandArgs(
       ...serviceFlags,
       ...primaryFlags,
       flag('source', sourcePath),
       ...sidecarFlags,
-    )
-
-    if (options.dryRun) {
-      const args = deployArgs(source).map(arg => arg.replace(/^(--set-(?:env-vars|secrets)=).*/s, '$1[redacted]'))
-      context.logger.info(`gcloud ${JSON.stringify(args)}`)
-
-      return { success: true }
-    }
-
-    const run = (sourcePath: string | undefined) => runProcess('gcloud', deployArgs(sourcePath), {
-      cwd: context.workspaceRoot,
-      signal: context.signal,
-      output: 'pipe',
-    })
-
-    return source === undefined ? run(undefined) : deploySource(source, dockerFile, run)
+    ))
   }
 })

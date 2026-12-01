@@ -1,6 +1,6 @@
 # @isox-sh/gcp-cloud-run
 
-Deploy a container image or application source to Cloud Run from an Isox project. Install and authenticate the [Google Cloud CLI](https://docs.cloud.google.com/sdk/docs/install), then add the plugin to your workspace.
+Deploy Cloud Run services and jobs from a container image or application source. Install and authenticate the [Google Cloud CLI](https://docs.cloud.google.com/sdk/docs/install), then add the plugin to your Isox workspace.
 
 ```sh
 npm install --save-dev @isox-sh/gcp-cloud-run
@@ -91,3 +91,47 @@ The plugin uses the build target's effective `options.outputPath` or its single 
 - Set `dryRun` to preview the CLI arguments with environment values and secret references redacted. Isox still runs any configured target dependencies.
 
 The installed package lists all options in `executors/deploy/deploy.schema.json`. See the [Cloud Run CLI reference](https://docs.cloud.google.com/sdk/gcloud/reference/run/deploy) for provider-specific settings.
+
+## Deploy a job
+
+Add a `deploy-job` target to your job's `project.json`.
+
+```json
+{
+  "name": "nightly-export",
+  "targets": {
+    "deploy-job": {
+      "executor": "@isox-sh/gcp-cloud-run:deploy-job",
+      "options": {
+        "project": "my-gcp-project",
+        "region": "europe-west1",
+        "image": "europe-west1-docker.pkg.dev/my-gcp-project/jobs/nightly-export:latest",
+        "tasks": 4,
+        "parallelism": 2,
+        "maxRetries": 1,
+        "taskTimeout": "15m"
+      }
+    }
+  }
+}
+```
+
+```sh
+npx isox run nightly-export:deploy-job
+```
+
+`project` and `region` are required. `name` defaults to the Isox project name.
+The target creates or updates the job. Set `executeNow: true` to start it
+after deployment, or `wait: true` to start it and wait for it to finish.
+
+For source deployments, use `source` to select a directory or a gzipped
+`gs://` archive. To deploy build output, omit `image` and `source` and add a
+dependency on the build. `buildTarget` defaults to `build`. Use `dockerFile`
+to stage a custom Dockerfile for local source.
+
+Use `container` on the main container when configuring `sidecars`. Each
+sidecar needs a unique `container` name and its own `image`. Set `dryRun: true`
+to preview the command with environment values and secret references redacted.
+
+See `executors/deploy-job/deploy-job.schema.json` for the executor options
+and the [Cloud Run jobs CLI reference](https://docs.cloud.google.com/sdk/gcloud/reference/run/jobs/deploy) for provider flag behavior.

@@ -10,7 +10,7 @@
 
 | Package | Workflow |
 | --- | --- |
-| [@isox-sh/gcp-cloud-run](packages/gcp-cloud-run) | Deploy a container image or source directory to Cloud Run |
+| [@isox-sh/gcp-cloud-run](packages/gcp-cloud-run) | Deploy Cloud Run services and jobs from an image or source |
 | [@isox-sh/gcp-functions](packages/gcp-functions) | Scaffold, build, serve, and deploy Node.js functions |
 | [@isox-sh/gcp-storage](packages/gcp-storage) | Upload build output to Cloud Storage |
 | [@isox-sh/pulumi](packages/pulumi) | Set up and manage Pulumi projects and stacks |
