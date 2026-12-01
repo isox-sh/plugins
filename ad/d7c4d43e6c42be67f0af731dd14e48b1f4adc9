@@ -1,0 +1,21 @@
+packages/pulumi/src/gcp/resources/load-balancer.resource.ts
+  h_b13471b77746e9 220
+  h_b13471b77746e9 32-33,42-43,111-112,125-126,137-138,151-152,165-166,183-184,193-194,206-207,219
+packages/pulumi/src/gcp/resources/secret.resource.ts
+  h_b13471b77746e9 82
+packages/pulumi/src/gcp/resources/backend-service-backend.resource.ts
+  h_b13471b77746e9 16,49,51-52
+packages/pulumi/src/gcp/resources/pub-sub-topic.resource.ts
+  h_b13471b77746e9 56-57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "add7c4d43e6c42be67f0af731dd14e48b1f4adc9",
+  "prompts": {},
+  "humans": {
+    "h_b13471b77746e9": {
+      "author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
