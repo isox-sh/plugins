@@ -79,6 +79,7 @@ export class SecretResource extends BaseResource {
       condition
     }, {
       parent: this.secret,
+      protect: false,
       deleteBeforeReplace: true
     })
 

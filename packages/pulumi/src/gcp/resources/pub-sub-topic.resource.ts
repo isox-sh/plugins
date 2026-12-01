@@ -53,7 +53,8 @@ export class PubSubTopicResource extends BaseResource {
       role,
       condition
     }, {
-      parent: this.topic
+      parent: this.topic,
+      protect: false
     })
   }
 

@@ -29,7 +29,8 @@ export class LoadBalancerResource extends BaseResource {
       ipVersion: 'IPV4',
       addressType: 'EXTERNAL'
     }, {
-      parent: this
+      parent: this,
+      protect: false
     })
 
     this.ipv6Address = new gcp.compute.GlobalAddress(this.buildName('ipv6'), {
@@ -38,7 +39,8 @@ export class LoadBalancerResource extends BaseResource {
       ipVersion: 'IPV6',
       addressType: 'EXTERNAL'
     }, {
-      parent: this
+      parent: this,
+      protect: false
     })
   }
 
@@ -106,7 +108,8 @@ export class LoadBalancerResource extends BaseResource {
       pathMatchers,
       defaultService: pathMatchers[0].defaultService
     }, {
-      parent: this
+      parent: this,
+      protect: false
     })
 
     const sslCertificatesSelfLinks = this.sslCertificateDomains.map((domain) => {
@@ -119,7 +122,8 @@ export class LoadBalancerResource extends BaseResource {
           domains: [domain]
         }
       }, {
-        parent: urlMap
+        parent: urlMap,
+        protect: false
       }).selfLink
     })
 
@@ -130,7 +134,8 @@ export class LoadBalancerResource extends BaseResource {
       sslCertificates: sslCertificatesSelfLinks,
       urlMap: urlMap.selfLink
     }, {
-      parent: urlMap
+      parent: urlMap,
+      protect: false
     })
 
     const globalForwardingRuleIpv4Name = this.buildName('forwarding-rule-ipv4')
@@ -143,7 +148,8 @@ export class LoadBalancerResource extends BaseResource {
       ipAddress: this.ipv4Address.selfLink,
       ipProtocol: 'TCP'
     }, {
-      parent: loadBalancerTargetProxy
+      parent: loadBalancerTargetProxy,
+      protect: false
     })
 
     const globalForwardingRuleIpv6Name = this.buildName('forwarding-rule-ipv6')
@@ -156,7 +162,8 @@ export class LoadBalancerResource extends BaseResource {
       ipAddress: this.ipv6Address.selfLink,
       ipProtocol: 'TCP'
     }, {
-      parent: loadBalancerTargetProxy
+      parent: loadBalancerTargetProxy,
+      protect: false
     })
 
     return this
@@ -173,7 +180,8 @@ export class LoadBalancerResource extends BaseResource {
         stripQuery: false
       }
     }, {
-      parent: this
+      parent: this,
+      protect: false
     })
 
     const targetProxyName = this.buildName('http-https-target-proxy')
@@ -182,7 +190,8 @@ export class LoadBalancerResource extends BaseResource {
       name: targetProxyName,
       urlMap: urlMap.selfLink
     }, {
-      parent: urlMap
+      parent: urlMap,
+      protect: false
     })
 
     const globalForwardingRuleIpv4Name = this.buildName('http-https-forwarding-rule-ipv4')
@@ -194,7 +203,8 @@ export class LoadBalancerResource extends BaseResource {
       target: targetProxy.selfLink,
       ipAddress: this.ipv4Address.selfLink
     }, {
-      parent: targetProxy
+      parent: targetProxy,
+      protect: false
     })
 
     const globalForwardingRuleIpv6Name = this.buildName('http-https-forwarding-rule-ipv6')
@@ -206,7 +216,8 @@ export class LoadBalancerResource extends BaseResource {
       target: targetProxy.selfLink,
       ipAddress: this.ipv6Address.selfLink
     }, {
-      parent: targetProxy
+      parent: targetProxy,
+      protect: false
     })
 
     return this

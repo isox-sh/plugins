@@ -13,7 +13,7 @@ export class BackendServiceBackendsResource extends BaseResource {
 
   constructor(
     private readonly name: string,
-    private readonly opts: pulumi.ComponentResourceOptions = {},
+    private readonly opts: pulumi.ComponentResourceOptions = {}
   ) {
     super('backend-service-backends-resource', name, {}, opts)
   }
@@ -46,9 +46,10 @@ export class BackendServiceBackendsResource extends BaseResource {
         networkEndpointType: 'SERVERLESS',
         region,
         cloudRun: this.cloudRun,
-        cloudFunction: this.cloudFunction,
+        cloudFunction: this.cloudFunction
       }, {
-        parent: this
+        parent: this,
+        protect: false
       })
 
       return {
