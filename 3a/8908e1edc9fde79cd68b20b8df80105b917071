@@ -1,0 +1,29 @@
+packages/gcp-cloud-run/README.md
+  s_cf42658bca07f9::t_29387d2dff06f9 19-21,30-32
+README.md
+  s_cf42658bca07f9::t_c2fe93881448e0 13
+packages/gcp-cloud-run/src/generators/init.ts
+  s_cf42658bca07f9::t_29387d2dff06f9 54,89
+  h_b13471b77746e9 57,72,82
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3a8908e1edc9fde79cd68b20b8df80105b917071",
+  "prompts": {},
+  "humans": {
+    "h_b13471b77746e9": {
+      "author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  },
+  "sessions": {
+    "s_cf42658bca07f9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23c0b-26b9-7f01-b931-cbd7a2cf7c4e",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
