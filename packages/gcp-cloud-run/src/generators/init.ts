@@ -35,7 +35,6 @@ function defaultServiceName(projectName: string): string {
 
 export default async function init(options: InitOptions, context: InitializerContext): Promise<void> {
   const { projectName, projectRoot, workspaceRoot } = context
-  const projectPath = relative(workspaceRoot, projectRoot).split(sep).join('/')
   const workspacePath = relative(projectRoot, workspaceRoot).split(sep).join('/')
   const baseConfig = 'tsconfig.base.json'
   const packageName = defaultServiceName(projectName)
@@ -46,15 +45,16 @@ export default async function init(options: InitOptions, context: InitializerCon
   try {
     await mkdir(join(projectRoot, 'src'))
     await writeFile(join(projectRoot, 'src/index.ts'), serviceSource, { flag: 'wx' })
-    await writeFile(join(projectRoot, 'Procfile'), 'web: node index.js\n', { flag: 'wx' })
     await writeFile(join(projectRoot, '.gitignore'), '/dist/\n/node_modules/\n', { flag: 'wx' })
     await writeJson('package.json', {
       name: packageName,
       version: '0.0.0',
       private: true,
       type: 'module',
+      main: './dist/index.js',
       engines: { node: '24.x' }
     }, context, { overwrite: false })
+
     await writeJson('tsconfig.json', {
       extends: `${workspacePath}/${baseConfig}`,
       compilerOptions: {
@@ -69,6 +69,7 @@ export default async function init(options: InitOptions, context: InitializerCon
       },
       include: ['src/**/*.ts']
     }, context, { overwrite: false })
+
     await writeJson('tsconfig.build.json', {
       extends: './tsconfig.json',
       compilerOptions: {
@@ -78,16 +79,14 @@ export default async function init(options: InitOptions, context: InitializerCon
         outDir: './dist'
       }
     }, context, { overwrite: false })
+
     await writeJson('project.json', {
       name: projectName,
       targets: {
         build: {
           executor: '@isox-sh/gcp-cloud-run:build',
           cache: true,
-          outputs: ['{projectRoot}/dist'],
-          options: {
-            assets: [{ input: projectPath, glob: 'Procfile' }]
-          }
+          outputs: ['{projectRoot}/dist']
         },
         serve: {
           executor: '@isox-sh/gcp-cloud-run:serve',

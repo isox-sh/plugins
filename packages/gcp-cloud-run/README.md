@@ -16,9 +16,9 @@ npx isox serve api
 
 The generator uses the root `tsconfig.base.json` or creates one if needed.
 The `gcp-cloud-run:build` executor uses `js:tsc` to compile with the project's
-`tsconfig.build.json` and generate a deployment manifest. The generated target
-also copies the `Procfile` into `apps/api/dist` alongside the compiled JavaScript
-and `package.json`. Run `npx isox build api` to build the service on its own.
+`tsconfig.build.json`. It writes the compiled JavaScript and a `package.json`
+with `"main": "./index.js"` to `apps/api/dist`. Run `npx isox build api` to build
+the service on its own.
 Isox caches the generated target's output and reuses it when the inputs match.
 
 `gcp-cloud-run:serve` uses `js:node` to run the compiled service. It watches the `build` target
@@ -27,9 +27,9 @@ the running service stays up while you fix the errors. The service reads `PORT`
 and defaults to port 8080. Set `PORT` in the local environment to change it, or
 use `npx isox serve api --watch=false` to build and start once.
 
-Run `npx isox deploy api` to build and deploy that directory. Cloud Run's
-buildpack uses the `Procfile` to start the compiled service.
-[Google Cloud Procfiles](https://docs.cloud.google.com/docs/buildpacks/about-procfile)
+Run `npx isox deploy api` to build and deploy that directory. Cloud Run's npm
+buildpack can start the service using the generated `main` field.
+[Cloud Run Node.js startup entrypoints](https://docs.cloud.google.com/run/docs/troubleshooting)
 
 ## Deploy an image
 
