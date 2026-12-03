@@ -1,14 +1,38 @@
 import { join } from 'node:path'
 
 import tsc from '@isox-sh/js/executors/tsc/tsc.executor.js'
+import { defineExecutor } from '@isox-sh/plugin'
 
-import type { Executor } from '@isox-sh/core'
-import type { TscOptions } from '@isox-sh/js/executors/tsc/options.js'
+import { frameworkPackage, frameworkVersion } from '../../function-options'
 
-const build: Executor<TscOptions> = (options, context) => tsc({
-  tsConfig: join(context.projectRoot, 'tsconfig.build.json'),
-  generatePackageJson: true,
-  ...options
-}, context)
+import type { AssetPattern } from '@isox-sh/js/executors/tsc/options.js'
 
-export default build
+interface BuildOptions {
+  tsConfig?: string
+  assets?: AssetPattern[]
+  main?: string
+  outputPath?: string
+}
+
+export default defineExecutor<BuildOptions>({
+  schema: join(__dirname, 'build.schema.json'),
+  async execute({ main, outputPath, tsConfig, assets }, context) {
+    const config = tsConfig ?? join(context.projectRoot, 'tsconfig.build.json')
+
+    if (main === undefined || outputPath === undefined) {
+      return tsc({ generatePackageJson: true, tsConfig: config, assets }, context)
+    }
+
+    return tsc({
+      generatePackageJson: true,
+      tsConfig: config,
+      assets,
+      runtimePackage: {
+        main,
+        outputPath,
+        // The buildpack starts the Framework even when the handler imports only its types.
+        dependencies: { [frameworkPackage]: frameworkVersion }
+      }
+    }, context)
+  }
+})

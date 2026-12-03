@@ -11,7 +11,7 @@
 | Package | Workflow |
 | --- | --- |
 | [@isox-sh/gcp-cloud-run](packages/gcp-cloud-run) | Build and serve TypeScript services, and deploy Cloud Run services and jobs |
-| [@isox-sh/gcp-functions](packages/gcp-functions) | Scaffold, build, serve, and deploy Node.js functions |
+| [@isox-sh/gcp-functions](packages/gcp-functions) | Build standalone TypeScript function packages, serve them locally, and deploy to Cloud Functions |
 | [@isox-sh/gcp-storage](packages/gcp-storage) | Upload build output to Cloud Storage |
 | [@isox-sh/pulumi](packages/pulumi) | Set up and manage Pulumi projects and stacks |
 | [@isox-sh/react-email](packages/react-email) | Scaffold, preview, and export React Email templates |
@@ -36,10 +36,15 @@ save a migration plan such as `cloud-targets.json`.
 
 Include the entry for each plugin you have installed. Run
 `npx isox migrate --run-migrations cloud-targets.json` at the workspace root.
-The scripts update compatible build and serve executors in `project.json`
-and keep existing target options and cache settings. Compatible builds that
-already declare `{projectRoot}/dist` as their only output opt into caching
-when no cache setting exists.
+The Cloud Run migration applies to projects with a Cloud Run deploy or deploy-job
+target. The Functions migration applies to projects with a Functions deploy or
+serve target. The migrations update compatible executors and preserve their cache
+settings. Builds with `{projectRoot}/dist` as their sole output opt into caching
+when they have no cache setting.
+
+For a migrated Cloud Functions build, set `main` and `outputPath` for deployment
+packaging.
+[Cloud Functions build configuration](packages/gcp-functions/README.md#build-an-existing-function)
 
 ## Build from source
 

@@ -20,26 +20,55 @@ functions together.
 
 | Executor | Options |
 | --- | --- |
-| `gcp-functions:build` | Compiles with `js:tsc` and generates a deployment manifest by default. Set `tsConfig` to use a different build config. |
+| `gcp-functions:build` | Set `main` and `outputPath` for a deployment package. Use `tsConfig` and `assets` to configure the build. |
 | `gcp-functions:serve` | Set `port`, `source`, `entryPoint`, or `signatureType` as needed. The handler and trigger default to the deploy target's settings. |
 | `gcp-functions:deploy` | Set `region` and optionally `project` and `source`. The function name defaults to the Isox project name. |
 
-The initializer uses the workspace's `tsconfig.base.json` and creates it when
-missing. The project gets a `tsconfig.json` for editors and an emitting
-`tsconfig.build.json`. The build compiles `src/index.ts` into `dist/index.js`
-inside the function project and adds a `package.json` with its runtime
-dependencies. Run `npx isox build hello` to build independently of serve or deploy.
-Use the compiler’s `assets` option to copy additional files into the deployment directory.
+The initializer uses the workspace's `tsconfig.base.json` or creates it when
+missing. It creates a cached build target that writes a deployment package to
+`apps/hello/dist`. Run `npx isox build hello` to build it directly. The generated
+serve and deploy targets run the build first and use its output directory.
 
-Use relative imports for modules within the function and installable packages
-for shared libraries. When `source` is omitted, both `serve` and `deploy` use the
-build target's `options.outputPath` or its single declared output directory.
+## Build an existing function
 
-Existing functions with a direct `js:tsc` build can keep using it. To switch
-to `gcp-functions:build`, keep your build config and output declarations. The
-executor defaults to the project’s `tsconfig.build.json`. Set `tsConfig` for
-a different config. For an existing `src/main.ts`, set `main` in the project’s
-`package.json` to its emitted path, for example `./dist/main.js`.
+For an existing function, set `main` to the workspace-relative TypeScript
+entry and `outputPath` to the deployment directory. Declare the same directory
+under the target's `outputs`. The executor uses the project's
+`tsconfig.build.json` unless you set `tsConfig`.
+
+```json
+{
+  "executor": "@isox-sh/gcp-functions:build",
+  "options": {
+    "tsConfig": "apps/hello/tsconfig.app.json",
+    "main": "apps/hello/src/main.ts",
+    "outputPath": "dist/apps/hello",
+    "assets": [{ "input": "apps/hello", "glob": "assets/**/*" }]
+  },
+  "outputs": ["{workspaceRoot}/dist/apps/hello"]
+}
+```
+
+`js:tsc` uses NodeNext resolution to emit CommonJS for Node.js 24. It compiles
+imported workspace sources, including exact and wildcard TypeScript path
+aliases, and rewrites their imports to ordinary relative paths. The generated
+`package.json` includes the Functions Framework and other runtime dependencies.
+Its `main` points to the emitted module. The deploy target's `entryPoint` names
+the handler exported by that module.
+
+Use `assets` to copy files into the deployment package. For templates that need
+compiling, add a workspace-owned generator as a `dependsOn` prerequisite and
+configure TypeScript to resolve the generated modules. The function build
+compiles and packages those modules with the rest of the source.
+
+For Yarn builds, use Yarn 4 with the `node-modules` linker and install the
+workspace dependencies before building. The artifact includes a pruned
+`yarn.lock` and its Yarn configuration. To verify the package, copy it outside
+the workspace and run `yarn install --immutable` there. Include the workspace
+Yarn configuration and shared assets in the inputs of cached builds.
+
+Serve and deploy use the build target's `options.outputPath` or its single
+declared output directory. Set `source` to select a different directory.
 
 ## Deploy
 

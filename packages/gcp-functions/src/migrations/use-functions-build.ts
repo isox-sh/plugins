@@ -18,6 +18,9 @@ export default async function migrate({ workspaceRoot, logger }: MigrationContex
     const build = project.targets?.build
     if (!build || !['js:tsc', '@isox-sh/js:tsc'].includes(build.executor)
       || typeof build.options?.tsConfig !== 'string' || build.options.generatePackageJson !== true
+      || Object.keys(build.options).some(option => !['tsConfig', 'generatePackageJson', 'assets'].includes(option))
+      || Object.values(build.configurations ?? {}).some(config =>
+        Object.keys(config).some(option => !['tsConfig', 'assets'].includes(option)))
       || !Object.values(project.targets ?? {}).some(target => functionExecutors.has(target.executor))) {
       continue
     }
@@ -29,6 +32,7 @@ export default async function migrate({ workspaceRoot, logger }: MigrationContex
       build: {
         ...build,
         executor: '@isox-sh/gcp-functions:build',
+        options: { tsConfig: build.options.tsConfig, assets: build.options.assets },
         cache: build.cache ?? (build.outputs?.length === 1 && build.outputs[0] === '{projectRoot}/dist' ? true : undefined)
       }
     }

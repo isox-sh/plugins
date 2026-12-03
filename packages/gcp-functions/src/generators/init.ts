@@ -30,6 +30,7 @@ function defaultFunctionName(projectName: string): string {
 
 export default async function init(options: InitOptions, context: InitializerContext): Promise<void> {
   const { projectName, projectRoot, workspaceRoot } = context
+  const projectPath = relative(workspaceRoot, projectRoot).split(sep).join('/')
   const packageName = defaultFunctionName(projectName)
   const workspacePath = relative(projectRoot, workspaceRoot).split(sep).join('/')
   const baseConfig = 'tsconfig.base.json'
@@ -40,11 +41,12 @@ export default async function init(options: InitOptions, context: InitializerCon
     await mkdir(join(projectRoot, 'src'))
     await writeFile(join(projectRoot, 'src/index.ts'), functionSource, { flag: 'wx' })
     await writeFile(join(projectRoot, '.gitignore'), '/dist/\n/node_modules/\n', { flag: 'wx' })
+
     await writeJson('package.json', {
       name: packageName,
       version: '0.0.0',
       private: true,
-      type: 'module',
+      type: 'commonjs',
       dependencies: { [frameworkPackage]: frameworkVersion }
     }, context, { overwrite: false })
 
@@ -77,7 +79,11 @@ export default async function init(options: InitOptions, context: InitializerCon
         build: {
           executor: '@isox-sh/gcp-functions:build',
           outputs: ['{projectRoot}/dist'],
-          cache: true
+          cache: true,
+          options: {
+            main: `${projectPath}/src/index.ts`,
+            outputPath: `${projectPath}/dist`
+          }
         },
         serve: {
           executor: '@isox-sh/gcp-functions:serve',
