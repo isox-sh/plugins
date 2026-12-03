@@ -1,9 +1,17 @@
 packages:
   - 'packages/*'
 
-# Use packed SDK and core builds until the executor schema support ships in an alpha.
+allowBuilds:
+  protobufjs: false
+
+minimumReleaseAgeExclude:
+  - '@isox-sh/cli@1.0.0-alpha.11'
+  - '@isox-sh/core@1.0.0-alpha.11'
+  - '@isox-sh/e2e@1.0.0-alpha.11'
+  - '@isox-sh/js@1.0.0-alpha.11'
+  - '@isox-sh/plugin@1.0.0-alpha.11'
+  - '@isox-sh/semver@1.0.0-alpha.11'
+
 overrides:
-  '@isox-sh/core': file:.isox-sdk/isox-sh-core-0.0.1.tgz
-  '@isox-sh/plugin': file:.isox-sdk/isox-sh-plugin-0.0.1.tgz
   # Pulumi 3.273.0's telemetry libraries require an API version below 1.10.
   '@pulumi/pulumi@3.273.0>@opentelemetry/api': '~1.9.0'

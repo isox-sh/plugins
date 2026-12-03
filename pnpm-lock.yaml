@@ -163,8 +163,6 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  '@isox-sh/core': file:.isox-sdk/isox-sh-core-0.0.1.tgz
-  '@isox-sh/plugin': file:.isox-sdk/isox-sh-plugin-0.0.1.tgz
   '@pulumi/pulumi@3.273.0>@opentelemetry/api': ~1.9.0
 
 importers:
@@ -172,65 +170,37 @@ importers:
   .:
     devDependencies:
       '@isox-sh/cli':
-        specifier: 1.0.0-alpha.9
-        version: 1.0.0-alpha.9
+        specifier: 1.0.0-alpha.11
+        version: 1.0.0-alpha.11
       '@isox-sh/core':
-        specifier: file:.isox-sdk/isox-sh-core-0.0.1.tgz
-        version: file:.isox-sdk/isox-sh-core-0.0.1.tgz
+        specifier: 1.0.0-alpha.11
+        version: 1.0.0-alpha.11
       '@isox-sh/e2e':
-        specifier: 1.0.0-alpha.9
-        version: 1.0.0-alpha.9
+        specifier: 1.0.0-alpha.11
+        version: 1.0.0-alpha.11
       '@isox-sh/js':
-        specifier: 1.0.0-alpha.9
-        version: 1.0.0-alpha.9
+        specifier: 1.0.0-alpha.11
+        version: 1.0.0-alpha.11
       '@isox-sh/plugin':
-        specifier: file:.isox-sdk/isox-sh-plugin-0.0.1.tgz
-        version: file:.isox-sdk/isox-sh-plugin-0.0.1.tgz
+        specifier: 1.0.0-alpha.11
+        version: 1.0.0-alpha.11
       '@isox-sh/semver':
-        specifier: 1.0.0-alpha.9
-        version: 1.0.0-alpha.9
+        specifier: 1.0.0-alpha.11
+        version: 1.0.0-alpha.11
       '@types/node':
         specifier: ^24.0.0
         version: 24.19.2
 
   packages/gcp-cloud-run:
-    dependencies:
-      '@isox-sh/core':
-        specifier: file:../../.isox-sdk/isox-sh-core-0.0.1.tgz
-        version: file:.isox-sdk/isox-sh-core-0.0.1.tgz
-      '@isox-sh/plugin':
-        specifier: file:../../.isox-sdk/isox-sh-plugin-0.0.1.tgz
-        version: file:.isox-sdk/isox-sh-plugin-0.0.1.tgz
     publishDirectory: ../../dist/packages/gcp-cloud-run
 
   packages/gcp-functions:
-    dependencies:
-      '@isox-sh/core':
-        specifier: file:../../.isox-sdk/isox-sh-core-0.0.1.tgz
-        version: file:.isox-sdk/isox-sh-core-0.0.1.tgz
-      '@isox-sh/plugin':
-        specifier: file:../../.isox-sdk/isox-sh-plugin-0.0.1.tgz
-        version: file:.isox-sdk/isox-sh-plugin-0.0.1.tgz
     publishDirectory: ../../dist/packages/gcp-functions
 
   packages/gcp-storage:
-    dependencies:
-      '@isox-sh/core':
-        specifier: file:../../.isox-sdk/isox-sh-core-0.0.1.tgz
-        version: file:.isox-sdk/isox-sh-core-0.0.1.tgz
-      '@isox-sh/plugin':
-        specifier: file:../../.isox-sdk/isox-sh-plugin-0.0.1.tgz
-        version: file:.isox-sdk/isox-sh-plugin-0.0.1.tgz
     publishDirectory: ../../dist/packages/gcp-storage
 
   packages/pulumi:
-    dependencies:
-      '@isox-sh/core':
-        specifier: file:../../.isox-sdk/isox-sh-core-0.0.1.tgz
-        version: file:.isox-sdk/isox-sh-core-0.0.1.tgz
-      '@isox-sh/plugin':
-        specifier: file:../../.isox-sdk/isox-sh-plugin-0.0.1.tgz
-        version: file:.isox-sdk/isox-sh-plugin-0.0.1.tgz
     devDependencies:
       '@pulumi/gcp':
         specifier: 10.2.0
@@ -241,23 +211,9 @@ importers:
     publishDirectory: ../../dist/packages/pulumi
 
   packages/react-email:
-    dependencies:
-      '@isox-sh/core':
-        specifier: file:../../.isox-sdk/isox-sh-core-0.0.1.tgz
-        version: file:.isox-sdk/isox-sh-core-0.0.1.tgz
-      '@isox-sh/plugin':
-        specifier: file:../../.isox-sdk/isox-sh-plugin-0.0.1.tgz
-        version: file:.isox-sdk/isox-sh-plugin-0.0.1.tgz
     publishDirectory: ../../dist/packages/react-email
 
   packages/vercel:
-    dependencies:
-      '@isox-sh/core':
-        specifier: file:../../.isox-sdk/isox-sh-core-0.0.1.tgz
-        version: file:.isox-sdk/isox-sh-core-0.0.1.tgz
-      '@isox-sh/plugin':
-        specifier: file:../../.isox-sdk/isox-sh-plugin-0.0.1.tgz
-        version: file:.isox-sdk/isox-sh-plugin-0.0.1.tgz
     publishDirectory: ../../dist/packages/vercel
 
 packages:
@@ -289,36 +245,34 @@ packages:
   '@isaacs/string-locale-compare@1.1.0':
     resolution: {integrity: sha512-SQ7Kzhh9+D+ZW9MA0zkYv3VXhIDNx+LzM6EJ+/65I3QY+enU6Itte7E5XX7EWrqLW2FN4n06GWzBnPoC3th2aQ==}
 
-  '@isox-sh/cli@1.0.0-alpha.9':
-    resolution: {integrity: sha512-yWpmGHhe3oeWlYEbWzF3PM8aKcFgoZojg17sn0C4FAh1yGHqYXvGM/IfN8kK/TFPS+Pla2wuXqQ2pLlgZnYQPQ==}
+  '@isox-sh/cli@1.0.0-alpha.11':
+    resolution: {integrity: sha512-HqaIoBhaBVfrXVff0OgUeQpRB6EHVglnn7HH8nKkMIQ7HKM7hWpd5NwkaG68p/Z1wk7NKos+UhglYPbQVo/HBA==}
     engines: {node: '>=24.0.0'}
     hasBin: true
 
-  '@isox-sh/core@file:.isox-sdk/isox-sh-core-0.0.1.tgz':
-    resolution: {integrity: sha512-69Bqme84ZSXTKAPDs5/6afghfMrzBCPRatAlCKhJB5yquMEB13iDTtrquthNa+KXbcqcIlx4U4Z4/jT3y5Zv3w==, tarball: file:.isox-sdk/isox-sh-core-0.0.1.tgz}
-    version: 0.0.1
+  '@isox-sh/core@1.0.0-alpha.11':
+    resolution: {integrity: sha512-kOA8OsNWMh8+eaCBxjNnvSY9ONYY4rMU/wqMlA7Smt9mQgi/qfl//Ulcxl/oMebXG8NUAi3Gn24mW3TRf23XRA==}
     engines: {node: '>=24.0.0'}
 
-  '@isox-sh/e2e@1.0.0-alpha.9':
-    resolution: {integrity: sha512-YmwiLQcxIhUFEJMOtYutvqA5zX7oMisi3LWRjswPejWHQE312lup2lF2Y6D2NbRhvs3sTJU/c/R328Qrby88Og==}
+  '@isox-sh/e2e@1.0.0-alpha.11':
+    resolution: {integrity: sha512-5jcJmCNg2fN74DRQvyyOt4k3vwCnQXHuVRDn8+JZJxXin1G/n7ZQWS3/jcNVrpBcuLf6gue6xrT57q5qqZtM3w==}
     engines: {node: ^24.0.0 || >=26.0.0}
 
-  '@isox-sh/js@1.0.0-alpha.9':
-    resolution: {integrity: sha512-lmwyXpSoOnJUMOTas7dPiZd1P2enmViVYT1uPWRE0txlm0wyjeYxaedADrmVZHCWkbU0BVH5qDRdGvd9/l5sRg==}
+  '@isox-sh/js@1.0.0-alpha.11':
+    resolution: {integrity: sha512-hsnL3n5C+A/eaVVjySSBvVvbZN89Z6vViBzVn7on9H8o8c0e57PSipfARC5JPmtEU5He+wwt2/6dHUhm4x5HFQ==}
     engines: {node: '>=24.0.0'}
     peerDependencies:
-      '@isox-sh/eslint': 1.0.0-alpha.9
+      '@isox-sh/eslint': 1.0.0-alpha.11
     peerDependenciesMeta:
       '@isox-sh/eslint':
         optional: true
 
-  '@isox-sh/plugin@file:.isox-sdk/isox-sh-plugin-0.0.1.tgz':
-    resolution: {integrity: sha512-BYVXft4SvV5NH7pQqu5ZdbFs1JED561iBronx3BamSHPE2sAUSYzTGvJ4tADbkxaycJsJRBsG/GFKGrISjHVSQ==, tarball: file:.isox-sdk/isox-sh-plugin-0.0.1.tgz}
-    version: 0.0.1
+  '@isox-sh/plugin@1.0.0-alpha.11':
+    resolution: {integrity: sha512-DPOHH2j/MSwsEjz4XLqU9qVDgnNZHDpQoxNYrlWRcGOLz4tJjZ4jUojlvUwgx/WOhs/HnWsI9VmUrwVLC/Ftkg==}
     engines: {node: ^24.0.0 || >=26.0.0}
 
-  '@isox-sh/semver@1.0.0-alpha.9':
-    resolution: {integrity: sha512-rdpTl97P2IqkK4pM1sPHssgVat4XY4khUjUo9QAwvq5pNf3sfVvPPj0xySzD2wSP08e6VKjlpcKtWa/PA1ieHg==}
+  '@isox-sh/semver@1.0.0-alpha.11':
+    resolution: {integrity: sha512-z5ns1mOy4FH+I41+IeKHwY6BCZDIdfsc4RICX3XwT1F19MVCva9+X41tF332Wj/HoWetNOe43ttAn8fZLNq0Ug==}
     engines: {node: ^24.0.0 || >=26.0.0}
 
   '@js-sdsl/ordered-map@4.4.2':
@@ -1476,13 +1430,13 @@ snapshots:
 
   '@isaacs/string-locale-compare@1.1.0': {}
 
-  '@isox-sh/cli@1.0.0-alpha.9':
+  '@isox-sh/cli@1.0.0-alpha.11':
     dependencies:
-      '@isox-sh/core': file:.isox-sdk/isox-sh-core-0.0.1.tgz
+      '@isox-sh/core': 1.0.0-alpha.11
       ajv: 8.20.0
       cac: 7.1.0
 
-  '@isox-sh/core@file:.isox-sdk/isox-sh-core-0.0.1.tgz':
+  '@isox-sh/core@1.0.0-alpha.11':
     dependencies:
       '@typescript/typescript6': 6.0.2
       ajv: 8.20.0
@@ -1492,28 +1446,30 @@ snapshots:
       minimatch: 11.0.9
       semver: 7.8.6
 
-  '@isox-sh/e2e@1.0.0-alpha.9':
+  '@isox-sh/e2e@1.0.0-alpha.11':
     dependencies:
-      '@isox-sh/cli': 1.0.0-alpha.9
-      '@isox-sh/core': file:.isox-sdk/isox-sh-core-0.0.1.tgz
+      '@isox-sh/cli': 1.0.0-alpha.11
+      '@isox-sh/core': 1.0.0-alpha.11
 
-  '@isox-sh/js@1.0.0-alpha.9':
+  '@isox-sh/js@1.0.0-alpha.11':
     dependencies:
-      '@isox-sh/core': file:.isox-sdk/isox-sh-core-0.0.1.tgz
+      '@isox-sh/core': 1.0.0-alpha.11
+      '@isox-sh/plugin': 1.0.0-alpha.11
       '@typescript/native': typescript@7.0.2
       ajv: 8.20.0
       fast-glob: 3.3.3
       jsonc-parser: 3.3.1
       typescript: '@typescript/typescript6@6.0.2'
 
-  '@isox-sh/plugin@file:.isox-sdk/isox-sh-plugin-0.0.1.tgz':
+  '@isox-sh/plugin@1.0.0-alpha.11':
     dependencies:
-      '@isox-sh/core': file:.isox-sdk/isox-sh-core-0.0.1.tgz
+      '@isox-sh/core': 1.0.0-alpha.11
       ajv: 8.20.0
 
-  '@isox-sh/semver@1.0.0-alpha.9':
+  '@isox-sh/semver@1.0.0-alpha.11':
     dependencies:
-      '@isox-sh/core': file:.isox-sdk/isox-sh-core-0.0.1.tgz
+      '@isox-sh/core': 1.0.0-alpha.11
+      '@isox-sh/plugin': 1.0.0-alpha.11
       ajv: 8.20.0
       conventional-changelog-conventionalcommits: 10.4.1
       conventional-changelog-writer: 9.3.0
