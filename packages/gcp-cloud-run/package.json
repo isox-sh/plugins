@@ -7,6 +7,7 @@
   "types": "../../dist/packages/gcp-cloud-run/index.d.ts",
   "executors": "./executors.json",
   "generators": "./generators.json",
+  "migrations": "./migrations.json",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/isox-sh/plugins.git",

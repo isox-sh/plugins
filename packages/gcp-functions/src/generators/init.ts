@@ -31,7 +31,6 @@ function defaultFunctionName(projectName: string): string {
 export default async function init(options: InitOptions, context: InitializerContext): Promise<void> {
   const { projectName, projectRoot, workspaceRoot } = context
   const packageName = defaultFunctionName(projectName)
-  const projectPath = relative(workspaceRoot, projectRoot).split(sep).join('/')
   const workspacePath = relative(projectRoot, workspaceRoot).split(sep).join('/')
   const baseConfig = 'tsconfig.base.json'
 
@@ -76,12 +75,9 @@ export default async function init(options: InitOptions, context: InitializerCon
       name: projectName,
       targets: {
         build: {
-          executor: 'js:tsc',
+          executor: '@isox-sh/gcp-functions:build',
           outputs: ['{projectRoot}/dist'],
-          options: {
-            tsConfig: `${projectPath}/tsconfig.build.json`,
-            generatePackageJson: true
-          }
+          cache: true
         },
         serve: {
           executor: '@isox-sh/gcp-functions:serve',

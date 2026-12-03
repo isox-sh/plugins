@@ -8,24 +8,24 @@ npm install --save-dev @isox-sh/gcp-cloud-run
 
 ## Scaffold a TypeScript service
 
-Use matching Isox packages from a release that includes `js:node` in
-`@isox-sh/js`. Until that alpha ships, use matching local builds of
-`@isox-sh/js`, `@isox-sh/core`, and `@isox-sh/plugin` to test the scaffold.
-
 ```sh
-npm install --save-dev @isox-sh/gcp-cloud-run @isox-sh/js@alpha @types/node@24
+npm install --save-dev @isox-sh/gcp-cloud-run @types/node@24
 npx isox init @isox-sh/gcp-cloud-run apps/api --project=my-gcp-project --region=europe-west1
 npx isox serve api
 ```
 
-The generator uses the root `tsconfig.base.json` or creates one if needed. The
-`build` target runs `js:tsc` with `tsconfig.build.json` and writes JavaScript,
-`package.json`, and a `Procfile` to `apps/api/dist`.
+The generator uses the root `tsconfig.base.json` or creates one if needed.
+The `gcp-cloud-run:build` executor uses `js:tsc` to compile with the project's
+`tsconfig.build.json` and generate a deployment manifest. The generated target
+also copies the `Procfile` into `apps/api/dist` alongside the compiled JavaScript
+and `package.json`. Run `npx isox build api` to build the service on its own.
+Isox caches the generated target's output and reuses it when the inputs match.
 
-`serve` uses `js:node` to run the compiled service. It watches the `build` target
+`gcp-cloud-run:serve` uses `js:node` to run the compiled service. It watches the `build` target
 and restarts the Node.js process after each successful build. If a build fails,
 the running service stays up while you fix the errors. The service reads `PORT`
-and defaults to port 8080.
+and defaults to port 8080. Set `PORT` in the local environment to change it, or
+use `npx isox serve api --watch=false` to build and start once.
 
 Run `npx isox deploy api` to build and deploy that directory. Cloud Run's
 buildpack uses the `Procfile` to start the compiled service.
@@ -81,7 +81,13 @@ To deploy a build artifact, specify `buildTarget` and add a dependency on the bu
 }
 ```
 
-The plugin uses the build target's effective `options.outputPath` or its single declared output directory. Use `project:target` or `project:target:configuration` to select a target in another project or pin a build configuration.
+The plugin uses the build target's effective `options.outputPath` or its single
+declared output directory. If a wrapper target has neither, Cloud Run follows
+its `options.buildTarget` until it finds an output. A bare target name resolves
+within the project that declares the reference. Use `project:target` or
+`project:target:configuration` to select another project or pin a configuration.
+The resolved wrapper configuration carries forward when the next target defines
+it. Configure `dependsOn` to schedule the build separately.
 
 ## Configure containers and revisions
 

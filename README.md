@@ -20,6 +20,27 @@
 Each package README shows how to install the plugin, configure its targets in
 `project.json`, and run them with Isox.
 
+## Migrate existing Google Cloud targets
+
+After installing version 0.1.0 or later of the Google Cloud plugins you use,
+save a migration plan such as `cloud-targets.json`.
+
+```json
+{
+  "migrations": [
+    { "package": "@isox-sh/gcp-cloud-run", "name": "use-cloud-run-targets", "version": "0.1.0" },
+    { "package": "@isox-sh/gcp-functions", "name": "use-functions-build", "version": "0.1.0" }
+  ]
+}
+```
+
+Include the entry for each plugin you have installed. Run
+`npx isox migrate --run-migrations cloud-targets.json` at the workspace root.
+The scripts update compatible build and serve executors in `project.json`
+and keep existing target options and cache settings. Compatible builds that
+already declare `{projectRoot}/dist` as their only output opt into caching
+when no cache setting exists.
+
 ## Build from source
 
 Use Node.js 24 or 26+ and the pnpm version pinned in `package.json`.

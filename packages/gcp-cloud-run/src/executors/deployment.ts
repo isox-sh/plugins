@@ -32,16 +32,32 @@ export function validateContainerNames(container: string | undefined, sidecars: 
 }
 
 function buildOutput(buildTarget: string, context: ExecutorContext): string {
-  const { options, outputs } = resolveTarget(buildTarget, context)
-  if (typeof options.outputPath === 'string' && options.outputPath.trim()) {
-    return options.outputPath
-  }
+  const visited = new Set<string>()
+  let targetContext = context
 
-  if (outputs.length !== 1) {
-    throw new Error(`Cloud Run build target "${buildTarget}" needs an outputPath or exactly one declared output directory. Configure source to select a directory explicitly.`)
-  }
+  while (true) {
+    const { project, targetName, configurationName, options, outputs } = resolveTarget(buildTarget, targetContext)
+    const resolved = [project.name, targetName, configurationName].filter(Boolean).join(':')
+    if (visited.has(resolved)) {
+      throw new Error(`Circular Cloud Run buildTarget references: ${[...visited, resolved].join(' -> ')}.`)
+    }
+    visited.add(resolved)
 
-  return outputs[0]
+    if (typeof options.outputPath === 'string' && options.outputPath.trim()) {
+      return options.outputPath
+    }
+
+    if (outputs.length === 1) {
+      return outputs[0]
+    }
+
+    if (typeof options.buildTarget !== 'string' || !options.buildTarget.trim()) {
+      throw new Error(`Cloud Run build target "${resolved}" needs an outputPath or exactly one declared output directory. Configure source to select a directory explicitly.`)
+    }
+
+    buildTarget = options.buildTarget
+    targetContext = { ...context, projectName: project.name, configurationName }
+  }
 }
 
 export function resolveSource(options: CloudRunDeployOptions, context: ExecutorContext): DeploymentSource {

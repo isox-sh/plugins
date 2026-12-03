@@ -1,5 +1,9 @@
 {
   "executors": {
+    "build": {
+      "implementation": "../../dist/packages/gcp-functions/executors/build/build.executor.js",
+      "description": "Compile a TypeScript function and generate its deployment package."
+    },
     "deploy": {
       "implementation": "../../dist/packages/gcp-functions/executors/deploy/deploy.executor.js",
       "schema": "../../dist/packages/gcp-functions/executors/deploy/deploy.schema.json",

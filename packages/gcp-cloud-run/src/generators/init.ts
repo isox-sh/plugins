@@ -82,16 +82,15 @@ export default async function init(options: InitOptions, context: InitializerCon
       name: projectName,
       targets: {
         build: {
-          executor: 'js:tsc',
+          executor: '@isox-sh/gcp-cloud-run:build',
+          cache: true,
           outputs: ['{projectRoot}/dist'],
           options: {
-            tsConfig: `${projectPath}/tsconfig.build.json`,
-            generatePackageJson: true,
             assets: [{ input: projectPath, glob: 'Procfile' }]
           }
         },
         serve: {
-          executor: 'js:node',
+          executor: '@isox-sh/gcp-cloud-run:serve',
           cache: false,
           options: {
             buildTarget: 'build',

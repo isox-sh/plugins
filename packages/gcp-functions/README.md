@@ -4,7 +4,7 @@ Build, run, and deploy Gen 2 Node.js functions with Isox. Deployment requires an
 authenticated Google Cloud CLI.
 
 ```sh
-npm install -D @isox-sh/gcp-functions @isox-sh/js
+npm install -D @isox-sh/gcp-functions
 npx isox init @isox-sh/gcp-functions apps/hello --region=us-central1 --project=my-gcp-project
 npm install --prefix apps/hello
 npx isox serve hello
@@ -20,7 +20,7 @@ functions together.
 
 | Executor | Options |
 | --- | --- |
-| `js:tsc` | The generated build uses `tsconfig.build.json` and `generatePackageJson: true` to compile the function and write its deployment manifest. |
+| `gcp-functions:build` | Compiles with `js:tsc` and generates a deployment manifest by default. Set `tsConfig` to use a different build config. |
 | `gcp-functions:serve` | Set `port`, `source`, `entryPoint`, or `signatureType` as needed. The handler and trigger default to the deploy target's settings. |
 | `gcp-functions:deploy` | Set `region` and optionally `project` and `source`. The function name defaults to the Isox project name. |
 
@@ -28,17 +28,17 @@ The initializer uses the workspace's `tsconfig.base.json` and creates it when
 missing. The project gets a `tsconfig.json` for editors and an emitting
 `tsconfig.build.json`. The build compiles `src/index.ts` into `dist/index.js`
 inside the function project and adds a `package.json` with its runtime
-dependencies. Use `js:tsc` `assets` patterns to copy additional files into
-the deployment directory.
+dependencies. Run `npx isox build hello` to build independently of serve or deploy.
+Use the compiler’s `assets` option to copy additional files into the deployment directory.
 
 Use relative imports for modules within the function and installable packages
 for shared libraries. When `source` is omitted, both `serve` and `deploy` use the
 build target's `options.outputPath` or its single declared output directory.
 
-For a function scaffolded with the earlier `gcp-functions:build` target, switch
-to `js:tsc` with `generatePackageJson: true`. Use a build tsconfig that enables
-emit and declares `rootDir` and `outDir`, then declare the same output directory
-in `build.outputs`. For an existing `src/main.ts`, set `main` in the project's
+Existing functions with a direct `js:tsc` build can keep using it. To switch
+to `gcp-functions:build`, keep your build config and output declarations. The
+executor defaults to the project’s `tsconfig.build.json`. Set `tsConfig` for
+a different config. For an existing `src/main.ts`, set `main` in the project’s
 `package.json` to its emitted path, for example `./dist/main.js`.
 
 ## Deploy

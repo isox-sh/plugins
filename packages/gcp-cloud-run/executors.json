@@ -1,5 +1,13 @@
 {
   "executors": {
+    "build": {
+      "implementation": "../../dist/packages/gcp-cloud-run/executors/build/build.executor.js",
+      "description": "Compile a TypeScript service and generate its deployment package."
+    },
+    "serve": {
+      "implementation": "../../dist/packages/gcp-cloud-run/executors/serve/serve.executor.js",
+      "description": "Build and run a Cloud Run service locally with Node.js."
+    },
     "deploy": {
       "implementation": "../../dist/packages/gcp-cloud-run/executors/deploy/deploy.executor.js",
       "schema": "../../dist/packages/gcp-cloud-run/executors/deploy/deploy.schema.json",
