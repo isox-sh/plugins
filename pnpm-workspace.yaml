@@ -5,12 +5,12 @@ allowBuilds:
   protobufjs: false
 
 minimumReleaseAgeExclude:
-  - '@isox-sh/cli@1.0.0-alpha.11'
-  - '@isox-sh/core@1.0.0-alpha.11'
-  - '@isox-sh/e2e@1.0.0-alpha.11'
-  - '@isox-sh/js@1.0.0-alpha.11'
-  - '@isox-sh/plugin@1.0.0-alpha.11'
-  - '@isox-sh/semver@1.0.0-alpha.11'
+  - '@isox-sh/cli@1.0.0-alpha.12'
+  - '@isox-sh/core@1.0.0-alpha.12'
+  - '@isox-sh/e2e@1.0.0-alpha.12'
+  - '@isox-sh/js@1.0.0-alpha.12'
+  - '@isox-sh/plugin@1.0.0-alpha.12'
+  - '@isox-sh/semver@1.0.0-alpha.12'
 
 overrides:
   # Pulumi 3.273.0's telemetry libraries require an API version below 1.10.

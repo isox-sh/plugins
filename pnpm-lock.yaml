@@ -170,23 +170,23 @@ importers:
   .:
     devDependencies:
       '@isox-sh/cli':
-        specifier: 1.0.0-alpha.11
-        version: 1.0.0-alpha.11
+        specifier: 1.0.0-alpha.12
+        version: 1.0.0-alpha.12
       '@isox-sh/core':
-        specifier: 1.0.0-alpha.11
-        version: 1.0.0-alpha.11
+        specifier: 1.0.0-alpha.12
+        version: 1.0.0-alpha.12
       '@isox-sh/e2e':
-        specifier: 1.0.0-alpha.11
-        version: 1.0.0-alpha.11
+        specifier: 1.0.0-alpha.12
+        version: 1.0.0-alpha.12
       '@isox-sh/js':
-        specifier: 1.0.0-alpha.11
-        version: 1.0.0-alpha.11
+        specifier: 1.0.0-alpha.12
+        version: 1.0.0-alpha.12
       '@isox-sh/plugin':
-        specifier: 1.0.0-alpha.11
-        version: 1.0.0-alpha.11
+        specifier: 1.0.0-alpha.12
+        version: 1.0.0-alpha.12
       '@isox-sh/semver':
-        specifier: 1.0.0-alpha.11
-        version: 1.0.0-alpha.11
+        specifier: 1.0.0-alpha.12
+        version: 1.0.0-alpha.12
       '@types/node':
         specifier: ^24.0.0
         version: 24.19.2
@@ -245,34 +245,34 @@ packages:
   '@isaacs/string-locale-compare@1.1.0':
     resolution: {integrity: sha512-SQ7Kzhh9+D+ZW9MA0zkYv3VXhIDNx+LzM6EJ+/65I3QY+enU6Itte7E5XX7EWrqLW2FN4n06GWzBnPoC3th2aQ==}
 
-  '@isox-sh/cli@1.0.0-alpha.11':
-    resolution: {integrity: sha512-HqaIoBhaBVfrXVff0OgUeQpRB6EHVglnn7HH8nKkMIQ7HKM7hWpd5NwkaG68p/Z1wk7NKos+UhglYPbQVo/HBA==}
+  '@isox-sh/cli@1.0.0-alpha.12':
+    resolution: {integrity: sha512-UP5+UaPS+P5Wb0IN40uJyFE+n/INdkcECrlCwfGtzaf15EM4suF1xWB8U+CaiJWPrCf1+CcTuZiDTV9iNxM5SQ==}
     engines: {node: '>=24.0.0'}
     hasBin: true
 
-  '@isox-sh/core@1.0.0-alpha.11':
-    resolution: {integrity: sha512-kOA8OsNWMh8+eaCBxjNnvSY9ONYY4rMU/wqMlA7Smt9mQgi/qfl//Ulcxl/oMebXG8NUAi3Gn24mW3TRf23XRA==}
+  '@isox-sh/core@1.0.0-alpha.12':
+    resolution: {integrity: sha512-2OLWAm/aMHDfLBwmmtMkEr4iAelRPMaiR6fmd2g0ygnQe+a2z6nn/pquMzfXS/MZX6gtXAbi5aAe4B+7u8tjoA==}
     engines: {node: '>=24.0.0'}
 
-  '@isox-sh/e2e@1.0.0-alpha.11':
-    resolution: {integrity: sha512-5jcJmCNg2fN74DRQvyyOt4k3vwCnQXHuVRDn8+JZJxXin1G/n7ZQWS3/jcNVrpBcuLf6gue6xrT57q5qqZtM3w==}
+  '@isox-sh/e2e@1.0.0-alpha.12':
+    resolution: {integrity: sha512-aP8PAw1MhZ2cThysOx7eh1gFlFRZrhvlbDEfIrEIatfp897f8Upsh8PEpAYp+KSy6g2WlyppUmNJ41pNNqcm2w==}
     engines: {node: ^24.0.0 || >=26.0.0}
 
-  '@isox-sh/js@1.0.0-alpha.11':
-    resolution: {integrity: sha512-hsnL3n5C+A/eaVVjySSBvVvbZN89Z6vViBzVn7on9H8o8c0e57PSipfARC5JPmtEU5He+wwt2/6dHUhm4x5HFQ==}
+  '@isox-sh/js@1.0.0-alpha.12':
+    resolution: {integrity: sha512-XueO1OClfwHtBJ3ofqj/bdjQgTvUqIIvW3NIdUw9Cpo7W/BJpBj18osSBFI+/NATYQAlnccWJ7NubqX3lZjUVw==}
     engines: {node: '>=24.0.0'}
     peerDependencies:
-      '@isox-sh/eslint': 1.0.0-alpha.11
+      '@isox-sh/eslint': 1.0.0-alpha.12
     peerDependenciesMeta:
       '@isox-sh/eslint':
         optional: true
 
-  '@isox-sh/plugin@1.0.0-alpha.11':
-    resolution: {integrity: sha512-DPOHH2j/MSwsEjz4XLqU9qVDgnNZHDpQoxNYrlWRcGOLz4tJjZ4jUojlvUwgx/WOhs/HnWsI9VmUrwVLC/Ftkg==}
+  '@isox-sh/plugin@1.0.0-alpha.12':
+    resolution: {integrity: sha512-Uhp4KOqLSv0Y5FDexP6J3YdmNOIdV+F5EzQajsapDMvFGaJqH2SpRWgqMzRIQf9IHH6y5j4i5LjvdEqAND01Lw==}
     engines: {node: ^24.0.0 || >=26.0.0}
 
-  '@isox-sh/semver@1.0.0-alpha.11':
-    resolution: {integrity: sha512-z5ns1mOy4FH+I41+IeKHwY6BCZDIdfsc4RICX3XwT1F19MVCva9+X41tF332Wj/HoWetNOe43ttAn8fZLNq0Ug==}
+  '@isox-sh/semver@1.0.0-alpha.12':
+    resolution: {integrity: sha512-Pp5W8TQCIydb97rDRnSe4MbPCHNpCdI1HZmF8fmnNtEq/E5qHQaUHdZOqABiKH6VkFrpZDEUpxJyXAIHBFAWEw==}
     engines: {node: ^24.0.0 || >=26.0.0}
 
   '@js-sdsl/ordered-map@4.4.2':
@@ -1430,13 +1430,13 @@ snapshots:
 
   '@isaacs/string-locale-compare@1.1.0': {}
 
-  '@isox-sh/cli@1.0.0-alpha.11':
+  '@isox-sh/cli@1.0.0-alpha.12':
     dependencies:
-      '@isox-sh/core': 1.0.0-alpha.11
+      '@isox-sh/core': 1.0.0-alpha.12
       ajv: 8.20.0
       cac: 7.1.0
 
-  '@isox-sh/core@1.0.0-alpha.11':
+  '@isox-sh/core@1.0.0-alpha.12':
     dependencies:
       '@typescript/typescript6': 6.0.2
       ajv: 8.20.0
@@ -1446,30 +1446,30 @@ snapshots:
       minimatch: 11.0.9
       semver: 7.8.6
 
-  '@isox-sh/e2e@1.0.0-alpha.11':
+  '@isox-sh/e2e@1.0.0-alpha.12':
     dependencies:
-      '@isox-sh/cli': 1.0.0-alpha.11
-      '@isox-sh/core': 1.0.0-alpha.11
+      '@isox-sh/cli': 1.0.0-alpha.12
+      '@isox-sh/core': 1.0.0-alpha.12
 
-  '@isox-sh/js@1.0.0-alpha.11':
+  '@isox-sh/js@1.0.0-alpha.12':
     dependencies:
-      '@isox-sh/core': 1.0.0-alpha.11
-      '@isox-sh/plugin': 1.0.0-alpha.11
+      '@isox-sh/core': 1.0.0-alpha.12
+      '@isox-sh/plugin': 1.0.0-alpha.12
       '@typescript/native': typescript@7.0.2
       ajv: 8.20.0
       fast-glob: 3.3.3
       jsonc-parser: 3.3.1
       typescript: '@typescript/typescript6@6.0.2'
 
-  '@isox-sh/plugin@1.0.0-alpha.11':
+  '@isox-sh/plugin@1.0.0-alpha.12':
     dependencies:
-      '@isox-sh/core': 1.0.0-alpha.11
+      '@isox-sh/core': 1.0.0-alpha.12
       ajv: 8.20.0
 
-  '@isox-sh/semver@1.0.0-alpha.11':
+  '@isox-sh/semver@1.0.0-alpha.12':
     dependencies:
-      '@isox-sh/core': 1.0.0-alpha.11
-      '@isox-sh/plugin': 1.0.0-alpha.11
+      '@isox-sh/core': 1.0.0-alpha.12
+      '@isox-sh/plugin': 1.0.0-alpha.12
       ajv: 8.20.0
       conventional-changelog-conventionalcommits: 10.4.1
       conventional-changelog-writer: 9.3.0
