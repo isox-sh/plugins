@@ -1,0 +1,19 @@
+pnpm-workspace.yaml
+  s_4fceaa7851c27f::t_4f143c96c96e93 4-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e10ea13b368ebde9502c906515c0b9fc3d532059",
+  "prompts": {},
+  "sessions": {
+    "s_4fceaa7851c27f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23b91-9374-75b0-acef-4f145c7c39a7",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
