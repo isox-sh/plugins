@@ -1,0 +1,62 @@
+packages/gcp-functions/migrations.json
+  s_cf42658bca07f9::t_a7507d75680ff0 1-9
+packages/gcp-cloud-run/executors.json
+  s_cf42658bca07f9::t_2a81fa408a96aa 7-10
+  s_cf42658bca07f9::t_014748b5ff45d2 3-6
+packages/gcp-cloud-run/README.md
+  s_cf42658bca07f9::t_2a81fa408a96aa 12,24,27-28
+  s_cf42658bca07f9::t_014748b5ff45d2 17-22
+  s_cf42658bca07f9::t_b5c91ce02f1085 84-90
+packages/gcp-functions/src/migrations/use-functions-build.ts
+  s_cf42658bca07f9::t_a7507d75680ff0 1-37
+packages/gcp-cloud-run/src/executors/build/build.executor.ts
+  s_cf42658bca07f9::t_014748b5ff45d2 1-14
+README.md
+  s_cf42658bca07f9::t_4ee6068426e7fd 23-43
+packages/gcp-functions/README.md
+  s_cf42658bca07f9::t_f16bdb7a55763f 7,23,31-32,38-41
+packages/gcp-cloud-run/src/migrations/use-cloud-run-targets.ts
+  s_cf42658bca07f9::t_a7507d75680ff0 1-45
+packages/gcp-cloud-run/src/executors/deployment.ts
+  s_cf42658bca07f9::t_b5c91ce02f1085 35-36,38-48,50-60
+packages/gcp-functions/executors.json
+  s_cf42658bca07f9::t_f16bdb7a55763f 3-6
+packages/gcp-cloud-run/package.json
+  s_cf42658bca07f9::t_a7507d75680ff0 10
+packages/gcp-cloud-run/src/generators/init.ts
+  s_cf42658bca07f9::t_4cea32f90615dd 86
+  s_cf42658bca07f9::t_014748b5ff45d2 85
+  s_cf42658bca07f9::t_2a81fa408a96aa 93
+packages/gcp-functions/package.json
+  s_cf42658bca07f9::t_a7507d75680ff0 10
+packages/gcp-cloud-run/migrations.json
+  s_cf42658bca07f9::t_a7507d75680ff0 1-9
+packages/gcp-functions/src/generators/init.ts
+  s_cf42658bca07f9::t_f16bdb7a55763f 78
+  h_b13471b77746e9 80
+packages/gcp-functions/src/executors/build/build.executor.ts
+  s_cf42658bca07f9::t_f16bdb7a55763f 1-14
+packages/gcp-cloud-run/src/executors/serve/serve.executor.ts
+  s_cf42658bca07f9::t_2a81fa408a96aa 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0aa93c5aa1ca5908c8ca31c3990bfc6cc57a0315",
+  "prompts": {},
+  "humans": {
+    "h_b13471b77746e9": {
+      "author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  },
+  "sessions": {
+    "s_cf42658bca07f9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23c0b-26b9-7f01-b931-cbd7a2cf7c4e",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
