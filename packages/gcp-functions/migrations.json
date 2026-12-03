@@ -1,7 +1,7 @@
 {
   "migrations": {
     "use-functions-build": {
-      "version": "0.1.0",
+      "version": "0.1.0-alpha.1",
       "description": "Use the Cloud Functions build executor for existing function projects.",
       "implementation": "../../dist/packages/gcp-functions/migrations/use-functions-build.js"
     }

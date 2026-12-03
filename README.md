@@ -22,14 +22,14 @@ Each package README shows how to install the plugin, configure its targets in
 
 ## Migrate existing Google Cloud targets
 
-After installing version 0.1.0 or later of the Google Cloud plugins you use,
+After installing version 0.1.0-alpha.1 or later of the Google Cloud plugins you use,
 save a migration plan such as `cloud-targets.json`.
 
 ```json
 {
   "migrations": [
-    { "package": "@isox-sh/gcp-cloud-run", "name": "use-cloud-run-targets", "version": "0.1.0" },
-    { "package": "@isox-sh/gcp-functions", "name": "use-functions-build", "version": "0.1.0" }
+    { "package": "@isox-sh/gcp-cloud-run", "name": "use-cloud-run-targets", "version": "0.1.0-alpha.1" },
+    { "package": "@isox-sh/gcp-functions", "name": "use-functions-build", "version": "0.1.0-alpha.1" }
   ]
 }
 ```
