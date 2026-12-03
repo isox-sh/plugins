@@ -7,10 +7,6 @@
   "types": "../../dist/packages/gcp-cloud-run/index.d.ts",
   "executors": "./executors.json",
   "generators": "./generators.json",
-  "dependencies": {
-    "@isox-sh/core": "1.0.0-alpha.9",
-    "@isox-sh/plugin": "0.0.1"
-  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/isox-sh/plugins.git",
