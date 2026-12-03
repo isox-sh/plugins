@@ -1,0 +1,32 @@
+name: Release
+run-name: Release ${{ inputs.channel }}${{ inputs.dry_run && ' (dry run)' || '' }} from ${{ github.ref_name }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: Release channel
+        type: choice
+        required: true
+        default: alpha
+        options:
+          - alpha
+          - beta
+          - stable
+      dry_run:
+        description: Preview the release without changing files, pushing, or publishing to npm or GitHub
+        type: boolean
+        required: true
+        default: true
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  release:
+    uses: isox-sh/isox/.github/workflows/release-workspace.yml@main
+    with:
+      channel: ${{ inputs.channel }}
+      dryRun: ${{ inputs.dry_run }}
+      isoxVersion: ${{ vars.ISOX_VERSION || 'alpha' }}

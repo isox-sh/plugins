@@ -1,0 +1,31 @@
+{
+  "name": "@isox-sh/vercel",
+  "version": "0.0.1",
+  "license": "MIT",
+  "description": "Build and deploy prebuilt Vercel projects with Isox.",
+  "main": "../../dist/packages/vercel/index.js",
+  "types": "../../dist/packages/vercel/index.d.ts",
+  "executors": "./executors.json",
+  "generators": "./generators.json",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/isox-sh/plugins.git",
+    "directory": "packages/vercel"
+  },
+  "homepage": "https://isox.sh",
+  "bugs": {
+    "url": "https://github.com/isox-sh/plugins/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "directory": "../../dist/packages/vercel"
+  },
+  "engines": {
+    "node": "^24.0.0 || >=26.0.0"
+  },
+  "dependencies": {
+    "@isox-sh/core": "1.0.0-alpha.9",
+    "@isox-sh/plugin": "0.0.1"
+  }
+}

@@ -1,0 +1,73 @@
+name: pull-requests
+
+on:
+  pull_request:
+  merge_group:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pull-requests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    name: Plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      hasPlan: ${{ steps.plan.outputs.hasPlan }}
+      head: ${{ steps.plan.outputs.head }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Set up workspace
+        uses: isox-sh/isox/actions/setup-workspace@main
+
+      - name: Create plan
+        id: plan
+        uses: isox-sh/isox/actions/plan@main
+        with:
+          isoxVersion: ${{ vars.ISOX_VERSION || 'alpha' }}
+          targets: test,build,lint
+          targetOptions: '{"test":{"maxJobs":3,"parallel":1},"build":{"maxJobs":3,"parallel":2},"lint":{"maxJobs":3,"parallel":2}}'
+
+  shards:
+    name: Shard ${{ matrix.target }}
+    uses: isox-sh/isox/.github/workflows/shard.yml@main
+    needs:
+      - plan
+    if: needs.plan.outputs.hasPlan == 'true'
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    with:
+      target: ${{ matrix.target }}
+      index: ${{ matrix.index }}
+      count: ${{ matrix.count }}
+      weight: ${{ matrix.weight }}
+      plan: ${{ toJSON(matrix) }}
+      head: ${{ needs.plan.outputs.head }}
+      timeoutMinutes: 15
+      isoxVersion: ${{ vars.ISOX_VERSION || 'alpha' }}
+
+  # Use this job as the required branch protection check.
+  check:
+    name: Shard check
+    runs-on: ubuntu-latest
+    needs:
+      - plan
+      - shards
+    if: ${{ !cancelled() }}
+    steps:
+      - name: Fail when planning or a shard fails
+        if: |
+          contains(needs.*.result, 'failure') ||
+          contains(needs.*.result, 'cancelled')
+        run: exit 1

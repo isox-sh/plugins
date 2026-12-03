@@ -1,0 +1,22 @@
+{
+  "name": "pulumi",
+  "targets": {
+    "build": {
+      "executor": "js:tsc",
+      "options": {
+        "tsConfig": "./packages/pulumi/tsconfig.build.json",
+        "assets": [
+          {
+            "input": ".",
+            "glob": "LICENSE"
+          },
+          {
+            "input": "packages/pulumi/src",
+            "glob": "executors/**/*.schema.json"
+          }
+        ]
+      }
+    }
+  },
+  "tags": []
+}

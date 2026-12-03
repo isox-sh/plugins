@@ -1,3 +1,21 @@
 {
-  "version": "0.0.1"
+  "version": "0.0.1",
+  "affected": {
+    "globalFiles": ["LICENSE"]
+  },
+  "targetDefaults": {
+    "js:tsc": {
+      "cache": true,
+      "inputs": [
+        "default",
+        "{workspaceRoot}/LICENSE"
+      ],
+      "options": {
+        "generatePackageJson": true
+      },
+      "outputs": [
+        "{workspaceRoot}/dist/{projectRoot}"
+      ]
+    }
+  }
 }

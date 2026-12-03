@@ -1,0 +1,22 @@
+{
+  "name": "gcp-storage",
+  "targets": {
+    "build": {
+      "executor": "js:tsc",
+      "options": {
+        "tsConfig": "packages/gcp-storage/tsconfig.build.json",
+        "assets": [
+          {
+            "input": ".",
+            "glob": "LICENSE"
+          },
+          {
+            "input": "packages/gcp-storage/src",
+            "glob": "executors/**/*.schema.json"
+          }
+        ]
+      }
+    }
+  },
+  "tags": []
+}

@@ -1,0 +1,16 @@
+{
+  "name": "react-email",
+  "targets": {
+    "build": {
+      "executor": "js:tsc",
+      "options": {
+        "tsConfig": "./packages/react-email/tsconfig.build.json",
+        "assets": [
+          { "input": ".", "glob": "LICENSE" },
+          { "input": "packages/react-email/src", "glob": "executors/**/*.schema.json" }
+        ]
+      }
+    }
+  },
+  "tags": []
+}

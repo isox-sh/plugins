@@ -1,0 +1,43 @@
+{
+  "name": "@isox-sh/react-email",
+  "version": "0.0.1",
+  "description": "Preview and export React Email templates with Isox.",
+  "type": "commonjs",
+  "license": "MIT",
+  "main": "../../dist/packages/react-email/index.js",
+  "types": "../../dist/packages/react-email/index.d.ts",
+  "executors": "./executors.json",
+  "generators": "./generators.json",
+  "engines": {
+    "node": "^24.0.0 || >=26.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/isox-sh/plugins.git",
+    "directory": "packages/react-email"
+  },
+  "homepage": "https://isox.sh",
+  "bugs": {
+    "url": "https://github.com/isox-sh/plugins/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "directory": "../../dist/packages/react-email"
+  },
+  "starterDependencies": {
+    "dependencies": {
+      "react": "^19.2.0",
+      "react-dom": "^19.2.0",
+      "react-email": "6.11.16"
+    },
+    "devDependencies": {
+      "@types/react": "^19.2.0",
+      "@types/react-dom": "^19.2.0"
+    }
+  },
+  "dependencies": {
+    "@isox-sh/core": "1.0.0-alpha.9",
+    "@isox-sh/plugin": "0.0.1"
+  }
+}

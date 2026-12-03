@@ -1,0 +1,22 @@
+{
+  "name": "gcp-cloud-run",
+  "targets": {
+    "build": {
+      "executor": "js:tsc",
+      "options": {
+        "tsConfig": "./packages/gcp-cloud-run/tsconfig.build.json",
+        "assets": [
+          {
+            "input": ".",
+            "glob": "LICENSE"
+          },
+          {
+            "input": "packages/gcp-cloud-run/src",
+            "glob": "executors/**/*.schema.json"
+          }
+        ]
+      }
+    }
+  },
+  "tags": []
+}

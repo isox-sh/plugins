@@ -1,0 +1,14 @@
+{
+  "executors": {
+    "deploy": {
+      "implementation": "../../dist/packages/gcp-functions/executors/deploy/deploy.executor.js",
+      "schema": "../../dist/packages/gcp-functions/executors/deploy/deploy.schema.json",
+      "description": "Deploy a function to Google Cloud."
+    },
+    "serve": {
+      "implementation": "../../dist/packages/gcp-functions/executors/serve/serve.executor.js",
+      "schema": "../../dist/packages/gcp-functions/executors/serve/serve.schema.json",
+      "description": "Serve a function locally with the Google Cloud Functions Framework."
+    }
+  }
+}

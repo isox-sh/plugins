@@ -1,0 +1,22 @@
+{
+  "name": "vercel",
+  "targets": {
+    "build": {
+      "executor": "js:tsc",
+      "options": {
+        "tsConfig": "./packages/vercel/tsconfig.build.json",
+        "assets": [
+          {
+            "input": ".",
+            "glob": "LICENSE"
+          },
+          {
+            "input": "packages/vercel/src",
+            "glob": "executors/**/*.schema.json"
+          }
+        ]
+      }
+    }
+  },
+  "tags": []
+}
