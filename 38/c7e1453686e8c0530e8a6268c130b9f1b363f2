@@ -1,0 +1,23 @@
+packages/gcp-cloud-run/migrations.json
+  s_cf42658bca07f9::t_48371d12ce65c0 4
+README.md
+  s_cf42658bca07f9::t_48371d12ce65c0 25,31-32
+packages/gcp-functions/migrations.json
+  s_cf42658bca07f9::t_48371d12ce65c0 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "38c7e1453686e8c0530e8a6268c130b9f1b363f2",
+  "prompts": {},
+  "sessions": {
+    "s_cf42658bca07f9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23c0b-26b9-7f01-b931-cbd7a2cf7c4e",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
