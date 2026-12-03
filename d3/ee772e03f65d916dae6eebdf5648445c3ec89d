@@ -1,0 +1,23 @@
+package.json
+  s_cf42658bca07f9::t_fa9b6a5fabb65c 23-28
+pnpm-workspace.yaml
+  s_cf42658bca07f9::t_fa9b6a5fabb65c 8-13
+pnpm-lock.yaml
+  s_cf42658bca07f9::t_cc050648a53877 173-174,176-177,179-180,182-183,185-186,188-189,248-249,253-254,257-258,261-262,265,270-271,274-275,1433,1435,1439,1449,1451-1452,1454,1456-1457,1464,1466,1469,1471-1472
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d3ee772e03f65d916dae6eebdf5648445c3ec89d",
+  "prompts": {},
+  "sessions": {
+    "s_cf42658bca07f9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23c0b-26b9-7f01-b931-cbd7a2cf7c4e",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
