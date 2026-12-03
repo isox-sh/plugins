@@ -1,6 +1,9 @@
 packages:
   - 'packages/*'
 
+allowBuilds:
+  protobufjs: false
+
 minimumReleaseAgeExclude:
   - '@isox-sh/cli@1.0.0-alpha.11'
   - '@isox-sh/core@1.0.0-alpha.11'
